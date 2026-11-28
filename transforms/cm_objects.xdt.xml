@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <object_types xmlns:xdt="http://schemas.microsoft.com/XML-Document-Transform">
-  <object id="1232" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" StreamingWeight="3" xdt:Transform="Insert">
+  <object id="1232" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" StreamingWeight="3" xdt:Locator="Match(id)" xdt:Transform="Replace">
     <!--name = Long_House-->
         <lockedCells>
                       <cell x="0" y="0" />
@@ -135,7 +135,7 @@
             </state>
         </states>
     </object>
-  <object id="1671" isUnflattenAllowed="1" rotationStep="1" defaultState="Complete" StreamingGroup="3" noRuins="1" xdt:Transform="Insert">
+  <object id="1671" isUnflattenAllowed="1" rotationStep="1" defaultState="Complete" StreamingGroup="3" noRuins="1" xdt:Locator="Match(id)" xdt:Transform="Replace">
         <!--name = AlarmBell_2thTier-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -182,7 +182,7 @@
             </state>
         </states>
     </object>
-  <object id="1733" isUnflattenAllowed="0" rotationStep="1" defaultState="Complete" StreamingGroup="3" noRuins="1" xdt:Transform="Insert">
+  <object id="1733" isUnflattenAllowed="0" rotationStep="1" defaultState="Complete" StreamingGroup="3" noRuins="1" xdt:Locator="Match(id)" xdt:Transform="Replace">
         <!--name = AlarmBell_3rdTier-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1033,7 +1033,7 @@
             </state>
         </states>
     </object>
-  <object id="2401" isUnflattenAllowed="1" rotationStep="1" defaultState="Complete" StreamingGroup="3" noRuins="1" noDecay="1" xdt:Transform="Insert">
+  <object id="2452" isUnflattenAllowed="1" rotationStep="1" defaultState="Complete" StreamingGroup="3" noRuins="1" noDecay="1" xdt:Transform="Insert">
         <!--name = Flag PvP-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1073,7 +1073,7 @@
             </state>
         </states>
     </object>
-  <object id="2402" isUnflattenAllowed="1" rotationStep="1" defaultState="Complete" StreamingGroup="3" noRuins="1" noDecay="1" xdt:Transform="Insert">
+  <object id="2453" isUnflattenAllowed="1" rotationStep="1" defaultState="Complete" StreamingGroup="3" noRuins="1" noDecay="1" xdt:Transform="Insert">
         <!--name = Flag PvE-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1186,7 +1186,7 @@
             </state>
         </states>
     </object>
-  <object id="2404" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
+  <object id="2554" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
       <!--name = Stone Gate 2x1-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1225,7 +1225,7 @@
             </state>
         </states>
     </object>
-  <object id="2405" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
+  <object id="2455" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
       <!--name = Small Wooden Bridge-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1264,7 +1264,7 @@
             </state>
         </states>
     </object>
-  <object id="2406" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
+  <object id="2456" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
       <!--name = Small Stone Bridge-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1303,7 +1303,7 @@
             </state>
         </states>
     </object>
-  <object id="2407" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
+  <object id="2457" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
       <!--name = Large Wooden Bridge-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1344,7 +1344,7 @@
             </state>
         </states>
     </object>
-  <object id="2408" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
+  <object id="2458" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
       <!--name = Large Stone Bridge -->
         <lockedCells>
             <cell x="0" y="1" />
@@ -1385,7 +1385,7 @@
             </state>
         </states>
     </object>
-  <object id="2409" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
+  <object id="2459" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
       <!--name = Large Stone Bridge End-->
         <lockedCells>
 			<cell x="0" y="1" />
@@ -1424,7 +1424,7 @@
             </state>
         </states>
     </object>
-  <object id="2410" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
+  <object id="2460" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" noDecay="1" xdt:Transform="Insert">
       <!--name = Small Stone Bridge End-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1462,7 +1462,7 @@
             </state>
         </states>
     </object>
-  <object id="2412" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
+  <object id="2561" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
       <!--name = Small Log Wall-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1500,7 +1500,7 @@
             </state>
         </states>
     </object>
-  <object id="2413" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
+  <object id="2562" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
       <!--name = Small Wooden Pillar-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1528,7 +1528,7 @@
             </state>        
         </states>
     </object>
-  <object id="2414" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
+  <object id="2563" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
       <!--name = Small Log Corner Wall-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1566,7 +1566,7 @@
             </state>
         </states>
     </object>
-  <object id="2415" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
+  <object id="2564" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
       <!--name = Small Log Wall with Window-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1604,7 +1604,7 @@
             </state>
         </states>
     </object>
-  <object id="2416" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
+  <object id="2565" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
       <!--name = Small Log Wall With Shutters-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1642,7 +1642,7 @@
             </state>
         </states>
     </object>
-  <object id="2417" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
+  <object id="2566" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
       <!--name = Small Log Wall With Entrance-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1680,7 +1680,7 @@
             </state>
         </states>
     </object>
-  <object id="2418" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
+  <object id="2567" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
       <!--name = Small Log Wall With Door-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1718,7 +1718,7 @@
             </state>
         </states>
     </object>
-  <object id="2419" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
+  <object id="2568" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
       <!--name = Small Wooden Floor Entrance-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -1746,7 +1746,7 @@
             </state>        
         </states>
     </object>
-  <object id="2473" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
+  <object id="2569" isUnflattenAllowed="0" rotationStep="90" defaultState="Complete" StreamingGroup="3" xdt:Transform="Insert">
       <!--name = Small Wooden Floor-->
         <lockedCells>
             <cell x="0" y="0" />
@@ -4800,7 +4800,4 @@
             </state>
         </states>
     </object>
-  <object xdt:Locator="Condition(@id='1232' and normalize-space(states)='art/models/3d/construction/misc/newbieisland/long_house.dts art/models/3d/construction/misc/newbieisland/long_house.dts')" xdt:Transform="Remove" />
-  <object xdt:Locator="Condition(@id='1671' and normalize-space(states)='art/models/3d/construction/decorations/alarmbell/alarmbell_2thtier.dts art/models/3d/construction/decorations/alarmbell/alarmbell_2ndtier_inc.dts art/models/3d/construction/decorations/alarmbell/alarmbell_2thtier.dts bell Object_TowerBell_Mid')" xdt:Transform="Remove" />
-  <object xdt:Locator="Condition(@id='1733' and normalize-space(states)='art/models/3d/construction/decorations/alarmbell/alarmbell_3rdtier.dts art/models/3d/construction/decorations/alarmbell/alarmbell_3rdtier_inc.dts art/models/3d/construction/decorations/alarmbell/alarmbell_3rdtier.dts bell Object_TowerBell_High')" xdt:Transform="Remove" />
 </object_types>
