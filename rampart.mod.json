@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "Jorvik1-2",
   "name": "JorvikMod 1-2",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "JorvikMod 1 + 2.1 merged modpack (LiFx Framework + yolauncher compatible): ships both server scripts and the merged data in one package. Creator: Odin one Eye; modified by Ibun & Mjoed. Requires the LiFx ServerAutoloader framework v4.3.0. Not compatible with the standalone JorvikMod or JorvikModv2.",
   "authors": [
     "Odin one Eye",
@@ -59,7 +59,6 @@
       2482,
       2483,
       2484,
-      2485,
       2493,
       2494,
       2495,
@@ -75,12 +74,6 @@
       2517,
       2518,
       2520,
-      2524,
-      2525,
-      2526,
-      2527,
-      2528,
-      2529,
       2531,
       2532,
       2533,
@@ -110,8 +103,7 @@
       2566,
       2567,
       2568,
-      2569,
-      3016
+      2569
     ],
     "modified": [
       1232,

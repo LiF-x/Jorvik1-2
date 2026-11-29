@@ -113,10 +113,9 @@ Their 3D models are base-game models and were never shipped by this pack.
 | Object types the scripts register | 102 | **87** |
 | Pack object definitions in `cm_objects.xml` | 84 | **69** |
 
-**The margin it leaves.** This estimate comes from the crash log above, not from a measured client run.
-With Containers installed, removing 15 types brings the highest automatic id from about 1027 down to about
-**1012**, which leaves about **3 free ids (1013–1015)**. Other mods that add object types use up the same
-budget.
+**Correction (2.4.0): this did not help.** The statues never took an automatic `ShapeBaseImageData`
+id, so removing them freed none, and the margin estimated here was wrong. The measured budget and the
+fix are in the 2.4.0 section below.
 
 **Adding objects later.** Every new object type, in this pack or in any mod installed alongside it, uses
 one id from that budget. Before adding objects, check the client log of a join with the full intended mod
@@ -127,6 +126,55 @@ set: the highest automatic `ShapeBaseImageData` id must stay below 1016.
 manifest, and they still list the statues. A host that builds its client modpack from them needs to
 re-export after updating; hosts that generate the client tree on the server, as Rampart does, are
 unaffected.
+
+## 2.4.0: eight more object types removed (measured datablock budget)
+
+**Measured budget.** Vanilla's 310 object types that take an automatic `ShapeBaseImageData` id end at
+id **975**. The ceiling is vanilla's explicit id **1016** (`revoke_ritual`), so a server's mods have
+**40 automatic ids (976–1015)** in total.
+
+**Which Jorvik objects take one.** Only the building pieces with a placeable model take an automatic
+id: 2403, 2406, 2474–2484, 2493–2502, 2518, 2520, 2544–2551 and 2561–2569. That's 42 registered ids,
+of which **40** are defined in `cm_objects.xml`; 2480, the "Modular Constructions lvl 1" category, and
+2501, a parent-1902 variant, have no definition. Statues, inventory items and categories don't take one.
+
+**What overflowed.** 2.3.0 needed 48. The client log stopped at id 1015 (object type 2520) with eight
+objects still waiting, so 2.4.0 removes them completely:
+
+| id | object |
+|---|---|
+| 2524 | Small Wooden Pier |
+| 2525 | Small Wooden Pier T |
+| 2526 | Small Wooden Pier L |
+| 2527 | Wattle Wicket |
+| 2528 | Idol Cross |
+| 2529 | Wooden Church (JorvikModv2; JorvikMod's own Wooden Church 2410 stays) |
+| 2485 | Sanctum of the Sleeper (this also ends the id clash with the Church mod) |
+| 3016 | Horse cart LOG/wood |
+
+For each one, the change removes:
+- the script registration, recipe callback and functions in `mods/JorvikModv2/mod.cs`;
+- the `cm_objects.xml` definition;
+- its ids in the `skill_types.xml` ability lists (18 tokens; no list became empty that vanilla doesn't
+  already leave empty);
+- the client models and icons only these objects used (5 model folders, the pier models and 21 icons);
+- the manifest ids.
+
+The Horse cart's client datablock `HarnessedWoodHorseCart` (explicit id 702, object type 3016) is
+removed from `Transport.cs` with it. `MountedCart` (691, a vanilla cart) and `HarnessedSiegeTower`
+(703, object type 2520) stay.
+
+| | 2.3.0 | 2.4.0 |
+|---|---|---|
+| Object types the scripts register | 87 | **79** |
+| Pack object definitions in `cm_objects.xml` | 69 | **61** |
+| Objects taking an automatic image id | 48 | **40** |
+
+**Margin: none.** The 40 remaining pieces fill ids 976–1015 exactly, so the pack uses the whole
+budget by itself. Any other mod on the same server that adds an object type with a placeable model will
+push the client past 1015 and crash it while joining. Before combining this pack with such a mod, or
+adding objects to it, a placeable object has to go for each one added, and a client join with the full
+mod set should confirm that the highest automatic id stays at or below 1015.
 
 ## Existing servers
 

@@ -81,15 +81,7 @@ package JorvikMod2
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesBookPaper(), JorvikMod2);
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesHealthBook(), JorvikMod2);
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesSmallThatchRoofInnerCorner(), JorvikMod2);
-    LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesWoodCart(), JorvikMod2);
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesSiegeTower(), JorvikMod2);
-    LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesSmallWoodenPier(), JorvikMod2);
-    LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesSmallWoodenPierT(), JorvikMod2);
-    LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesSmallWoodenPierL(), JorvikMod2);
-    LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesWattleWicket(), JorvikMod2);
-    LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesIdolCross(), JorvikMod2);
-    LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesWoodenChurch2(), JorvikMod2);
-    LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesSanctumoftheSleeper(), JorvikMod2);
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesNoviceDecoratorKit(), JorvikMod2);
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesApprenticeDecoratorKit(), JorvikMod2);
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesMasterDecoratorKit(), JorvikMod2);
@@ -152,15 +144,7 @@ package JorvikMod2
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, BookPaper, JorvikMod2);
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, HealthBook, JorvikMod2);
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, SmallThatchRoofInnerCorner, JorvikMod2);
-    LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, WoodCart, JorvikMod2);
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, SiegeTower, JorvikMod2);
-    LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, SmallWoodenPier, JorvikMod2);
-    LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, SmallWoodenPierT, JorvikMod2);
-    LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, SmallWoodenPierL, JorvikMod2);
-    LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, WattleWicket, JorvikMod2);
-    LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, IdolCross, JorvikMod2);
-    LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, WoodenChurch, JorvikMod2);
-    LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, SanctumoftheSleeper, JorvikMod2);
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, NoviceDecoratorsKit, JorvikMod2);
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, ApprenticeDecoratorsKit, JorvikMod2);
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, MasterDecoratorsKit, JorvikMod2);
@@ -2013,38 +1997,6 @@ package JorvikMod2
       AllowExportFromGreen = 0; // Not in use
    };
   }
-  function JorvikMod2::ObjectsTypesWoodCart() {
-    return new ScriptObject(ObjectsTypesWoodCart : ObjectsTypes)
-    {
-      id = 3016; 
-      ObjectName = "Wood Cart"; 
-      ParentID = 77; 
-      IsContainer = 1;
-      IsMovableObject = 1; 
-      IsUnmovableobject = 0; 
-      IsTool = 0; 
-      IsDevice = 0; 
-      IsDoor = 0; 
-      IsPremium = 0; 
-      MaxContSize = 3000000;
-      Length = 7;  
-      MaxStackSize = 0; 
-      UnitWeight = 10000; 
-      BackgrndImage = "art/images/universal"; 
-      WorkAreaTop = 0;
-      WorkAreaLeft = 0;
-      WorkAreaWidth = 0;
-      WorkAreaHeight = 0;
-      BtnCloseTop = 0;
-      BtnCloseLeft = 0;
-      FaceImage = "yolauncher/modpack/mods/Jorvik2/art/2D/Objects/wood_cart.png";
-      Description = "Object from Jorvik MOD"; 
-      BasePrice = 135600; 
-      OwnerTimeout = 30; 
-      AllowExportFromRed = 0; // Not in use
-      AllowExportFromGreen = 0; // Not in use
-   };
-  }
   function JorvikMod2::ObjectsTypesSiegeTower() {
     return new ScriptObject(ObjectsTypesSiegeTower : ObjectsTypes)
     {
@@ -2073,230 +2025,6 @@ package JorvikMod2
       Description = "Object from Jorvik MOD"; 
       BasePrice = 135600; 
       OwnerTimeout = 30; 
-      AllowExportFromRed = 0; // Not in use
-      AllowExportFromGreen = 0; // Not in use
-   };
-  }
-  function JorvikMod2::ObjectsTypesSmallWoodenPier() {
-    return new ScriptObject(ObjectsTypesSmallWoodenPier : ObjectsTypes)
-    {
-      id = 2524; 
-      ObjectName = "Small Wooden Pier"; 
-      ParentID = 61; 
-      IsContainer = 0;
-      IsMovableObject = 0; 
-      IsUnmovableobject = 1; 
-      IsTool = 0; 
-      IsDevice = 0; 
-      IsDoor = 0; 
-      IsPremium = 0; 
-      MaxContSize = 0;
-      Length = 0;  
-      MaxStackSize = 0; 
-      UnitWeight = 100000; 
-      BackgrndImage = ""; 
-      WorkAreaTop = 0;
-      WorkAreaLeft = 0;
-      WorkAreaWidth = 0;
-      WorkAreaHeight = 0;
-      BtnCloseTop = 0;
-      BtnCloseLeft = 0;
-      FaceImage = "yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier.png";
-      Description = "Object from Jorvik MOD"; 
-      BasePrice = 0; 
-      OwnerTimeout = 0; 
-      AllowExportFromRed = 0; // Not in use
-      AllowExportFromGreen = 0; // Not in use
-   };
-  }
-  function JorvikMod2::ObjectsTypesSmallWoodenPierT() {
-    return new ScriptObject(ObjectsTypesSmallWoodenPierT : ObjectsTypes)
-    {
-      id = 2525; 
-      ObjectName = "Small Wooden Pier T"; 
-      ParentID = 61; 
-      IsContainer = 0;
-      IsMovableObject = 0; 
-      IsUnmovableobject = 1; 
-      IsTool = 0; 
-      IsDevice = 0; 
-      IsDoor = 0; 
-      IsPremium = 0; 
-      MaxContSize = 0;
-      Length = 0;  
-      MaxStackSize = 0; 
-      UnitWeight = 100000; 
-      BackgrndImage = ""; 
-      WorkAreaTop = 0;
-      WorkAreaLeft = 0;
-      WorkAreaWidth = 0;
-      WorkAreaHeight = 0;
-      BtnCloseTop = 0;
-      BtnCloseLeft = 0;
-      FaceImage = "yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier_T.png";
-      Description = "Object from Jorvik MOD"; 
-      BasePrice = 0; 
-      OwnerTimeout = 0; 
-      AllowExportFromRed = 0; // Not in use
-      AllowExportFromGreen = 0; // Not in use
-   };
-  }
-  function JorvikMod2::ObjectsTypesSmallWoodenPierL() {
-    return new ScriptObject(ObjectsTypesSmallWoodenPierL : ObjectsTypes)
-    {
-      id = 2526; 
-      ObjectName = "Small Wooden Pier L"; 
-      ParentID = 61; 
-      IsContainer = 0;
-      IsMovableObject = 0; 
-      IsUnmovableobject = 1; 
-      IsTool = 0; 
-      IsDevice = 0; 
-      IsDoor = 0; 
-      IsPremium = 0; 
-      MaxContSize = 0;
-      Length = 0;  
-      MaxStackSize = 0; 
-      UnitWeight = 100000; 
-      BackgrndImage = ""; 
-      WorkAreaTop = 0;
-      WorkAreaLeft = 0;
-      WorkAreaWidth = 0;
-      WorkAreaHeight = 0;
-      BtnCloseTop = 0;
-      BtnCloseLeft = 0;
-      FaceImage = "yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier_L.png";
-      Description = "Object from Jorvik MOD"; 
-      BasePrice = 0; 
-      OwnerTimeout = 0; 
-      AllowExportFromRed = 0; // Not in use
-      AllowExportFromGreen = 0; // Not in use
-   };
-  }
-  function JorvikMod2::ObjectsTypesWattleWicket() {
-    return new ScriptObject(ObjectsTypesWattleWicket : ObjectsTypes)
-    {
-      id = 2527; 
-      ObjectName = "Wattle Wicket"; 
-      ParentID = 66; 
-      IsContainer = 0;
-      IsMovableObject = 0; 
-      IsUnmovableobject = 1; 
-      IsTool = 0; 
-      IsDevice = 0; 
-      IsDoor = 1; 
-      IsPremium = 0; 
-      MaxContSize = 0;
-      Length = 0;  
-      MaxStackSize = 0; 
-      UnitWeight = 5000; 
-      BackgrndImage = ""; 
-      WorkAreaTop = 0;
-      WorkAreaLeft = 0;
-      WorkAreaWidth = 0;
-      WorkAreaHeight = 0;
-      BtnCloseTop = 0;
-      BtnCloseLeft = 0;
-      FaceImage = "yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wattle_wicket.png";
-      Description = "Object from Jorvik MOD"; 
-      BasePrice = 3100; 
-      OwnerTimeout = 86400; 
-      AllowExportFromRed = 0; // Not in use
-      AllowExportFromGreen = 0; // Not in use
-   };
-  }
-  function JorvikMod2::ObjectsTypesIdolCross() {
-    return new ScriptObject(ObjectsTypesIdolCross : ObjectsTypes)
-    {
-      id = 2528; 
-      ObjectName = "Idol Cross"; 
-      ParentID = 1722; 
-      IsContainer = 0;
-      IsMovableObject = 0; 
-      IsUnmovableobject = 1; 
-      IsTool = 0; 
-      IsDevice = 0; 
-      IsDoor = 0; 
-      IsPremium = 0; 
-      MaxContSize = 0;
-      Length = 0;  
-      MaxStackSize = 0; 
-      UnitWeight = 5000; 
-      BackgrndImage = ""; 
-      WorkAreaTop = 0;
-      WorkAreaLeft = 0;
-      WorkAreaWidth = 0;
-      WorkAreaHeight = 0;
-      BtnCloseTop = 0;
-      BtnCloseLeft = 0;
-      FaceImage = "yolauncher/modpack/mods/Jorvik2/art/2D/recipes/idol_cross.png";
-      Description = "Object from Jorvik MOD"; 
-      BasePrice = 1; 
-      OwnerTimeout = NULL; 
-      AllowExportFromRed = 0; // Not in use
-      AllowExportFromGreen = 0; // Not in use
-   };
-  }
-  function JorvikMod2::ObjectsTypesWoodenChurch2() {
-    return new ScriptObject(ObjectsTypesWoodenChurch2 : ObjectsTypes)
-    {
-      id = 2529; 
-      ObjectName = "Wooden Church"; 
-      ParentID = 72; 
-      IsContainer = 0;
-      IsMovableObject = 0; 
-      IsUnmovableobject = 1; 
-      IsTool = 0; 
-      IsDevice = 0; 
-      IsDoor = 1; 
-      IsPremium = 0; 
-      MaxContSize = 0;
-      Length = 4;  
-      MaxStackSize = 0; 
-      UnitWeight = 2000000; 
-      BackgrndImage = ""; 
-      WorkAreaTop = 0;
-      WorkAreaLeft = 0;
-      WorkAreaWidth = 0;
-      WorkAreaHeight = 0;
-      BtnCloseTop = 0;
-      BtnCloseLeft = 0;
-      FaceImage = "yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wooden_church.png";
-      Description = "Object from Jorvik MOD"; 
-      BasePrice = 2400; 
-      OwnerTimeout = 120; 
-      AllowExportFromRed = 0; // Not in use
-      AllowExportFromGreen = 0; // Not in use
-   };
-  }
-  function JorvikMod2::ObjectsTypesSanctumoftheSleeper() {
-    return new ScriptObject(ObjectsTypesSanctumoftheSleeper : ObjectsTypes)
-    {
-      id = 2485; 
-      ObjectName = "Sanctum of the Sleeper"; 
-      ParentID = 72; 
-      IsContainer = 0;
-      IsMovableObject = 0; 
-      IsUnmovableobject = 1; 
-      IsTool = 0; 
-      IsDevice = 0; 
-      IsDoor = 1; 
-      IsPremium = 0; 
-      MaxContSize = 0;
-      Length = 10;  
-      MaxStackSize = 0; 
-      UnitWeight = 4000000; 
-      BackgrndImage = ""; 
-      WorkAreaTop = 0;
-      WorkAreaLeft = 0;
-      WorkAreaWidth = 0;
-      WorkAreaHeight = 0;
-      BtnCloseTop = 0;
-      BtnCloseLeft = 0;
-      FaceImage = "yolauncher/modpack/mods/Jorvik2/art/2D/recipes/church.png";
-      Description = "Object from Jorvik MOD"; 
-      BasePrice = 2400; 
-      OwnerTimeout = 120; 
       AllowExportFromRed = 0; // Not in use
       AllowExportFromGreen = 0; // Not in use
    };
@@ -3260,23 +2988,6 @@ package JorvikMod2
     dbi.remove(%resultSet);
     %resultSet.delete();
   }	
-	  function JorvikMod2::WoodCart() {
-    dbi.Select(JorvikMod2, "WoodCartRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wood Cart', 'Object from Jorvik MOD',        36,               8,          90,        3016,               30,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wood_cart.png') RETURNING ID");
-  }
-  function JorvikMod2::WoodCartRequirements(%this, %resultSet) {
-    if(%resultSet.ok() && %resultSet.nextRecord()) {
-      %lastInsert = %resultSet.getFieldValue("ID");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  235,                  0,       20,         30,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  255,                  0,       10,         4,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  1131,                  0,       10,         20,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  36,                  0,       10,         40,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  262,                  0,       10,         10,       0)");
-
-	  
-    }
-    dbi.remove(%resultSet);
-    %resultSet.delete();
-  }	
   function JorvikMod2::SiegeTower() {
     dbi.Select(JorvikMod2, "SiegeTowerRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Siege Tower', 'Object from Jorvik MOD',        36,               10,          0,        2520,               30,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/siegetower.png') RETURNING ID");
   }
@@ -3292,110 +3003,6 @@ package JorvikMod2
     dbi.remove(%resultSet);
     %resultSet.delete();
   }	
-  function JorvikMod2::SmallWoodenPier() {
-    dbi.Select(JorvikMod2, "SmallWoodenPierRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pier', 'Object from Jorvik MOD',        32,               18,          60,        2524,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier.png') RETURNING ID");
-  }
-  function JorvikMod2::SmallWoodenPierRequirements(%this, %resultSet) {
-    if(%resultSet.ok() && %resultSet.nextRecord()) {
-      %lastInsert = %resultSet.getFieldValue("ID");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  324,                  0,       10,         16,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  326,                  0,       10,         32,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  1356,                  0,       10,         10,       0)");
-	  
-    }
-    dbi.remove(%resultSet);
-    %resultSet.delete();
-  }	
-  function JorvikMod2::SmallWoodenPierT() {
-    dbi.Select(JorvikMod2, "SmallWoodenPierTRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pier T', 'Object from Jorvik MOD',        32,               18,          60,        2525,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier_T.png') RETURNING ID");
-  }
-  function JorvikMod2::SmallWoodenPierTRequirements(%this, %resultSet) {
-    if(%resultSet.ok() && %resultSet.nextRecord()) {
-      %lastInsert = %resultSet.getFieldValue("ID");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  324,                  0,       10,         30,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  326,                  0,       10,         64,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  1356,                  0,       10,         20,       0)");
-	  
-    }
-    dbi.remove(%resultSet);
-    %resultSet.delete();
-  }	
-  function JorvikMod2::SmallWoodenPierL() {
-    dbi.Select(JorvikMod2, "SmallWoodenPierLRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pier L', 'Object from Jorvik MOD',        32,               18,          60,        2526,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier_L.png') RETURNING ID");
-  }
-  function JorvikMod2::SmallWoodenPierLRequirements(%this, %resultSet) {
-    if(%resultSet.ok() && %resultSet.nextRecord()) {
-      %lastInsert = %resultSet.getFieldValue("ID");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  324,                  0,       10,         30,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  326,                  0,       10,         64,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  1356,                  0,       10,         20,       0)");
-	  
-    }
-    dbi.remove(%resultSet);
-    %resultSet.delete();
-  }	
-  function JorvikMod2::WattleWicket() {
-    dbi.Select(JorvikMod2, "WattleWicketRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wattle Wicket', 'Object from Jorvik MOD',        32,               18,          0,        2527,               30,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wattle_wicket.png') RETURNING ID");
-  }
-  function JorvikMod2::WattleWicketRequirements(%this, %resultSet) {
-    if(%resultSet.ok() && %resultSet.nextRecord()) {
-      %lastInsert = %resultSet.getFieldValue("ID");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  237,                  0,       45,         12,       0)");
-
-	  
-    }
-    dbi.remove(%resultSet);
-    %resultSet.delete();
-  }	
-  function JorvikMod2::IdolCross() {
-    dbi.Select(JorvikMod2, "IdolCrossRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Idol Cross', 'Object from Jorvik MOD',        34,               54,          0,        2528,               25,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/idol_cross.png') RETURNING ID");
-  }
-  function JorvikMod2::IdolCrossRequirements(%this, %resultSet) {
-    if(%resultSet.ok() && %resultSet.nextRecord()) {
-      %lastInsert = %resultSet.getFieldValue("ID");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  233,                  0,       10,         2,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  1356,                  0,       10,         2,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  247,                  0,       10,         1,       0)");
-
-	  
-    }
-    dbi.remove(%resultSet);
-    %resultSet.delete();
-  }	
-  function JorvikMod2::WoodenChurch() {
-    dbi.Select(JorvikMod2, "WoodenChurchRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wooden Church', 'Object from Jorvik MOD',        32,               20,          60,        2529,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wooden_church.png') RETURNING ID");
-  }
-  function JorvikMod2::WoodenChurchRequirements(%this, %resultSet) {
-    if(%resultSet.ok() && %resultSet.nextRecord()) {
-      %lastInsert = %resultSet.getFieldValue("ID");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  233,                  0,       30,         150,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  268,                  0,       10,         250,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  286,                  0,       10,         1,       1)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  288,                  0,       5,         7,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  326,                  0,       5,         250,       0)");
-
-	  
-    }
-    dbi.remove(%resultSet);
-    %resultSet.delete();
-  }
-  function JorvikMod2::SanctumoftheSleeper() {
-    dbi.Select(JorvikMod2, "SanctumoftheSleeperRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Sanctum of the Sleeper', 'Object from Jorvik MOD',        32,               20,          60,        2485,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/church.png') RETURNING ID");
-  }
-  function JorvikMod2::SanctumoftheSleeperRequirements(%this, %resultSet) {
-    if(%resultSet.ok() && %resultSet.nextRecord()) {
-      %lastInsert = %resultSet.getFieldValue("ID");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  271,                  0,       30,         6000,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  1490,                  0,       30,         10,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  528,                  0,       30,         800,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  268,                  0,       30,         500,       0)");
-      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  409,                  0,       30,         10,       0)");
-
-	  
-    }
-    dbi.remove(%resultSet);
-    %resultSet.delete();
-  }
   function JorvikMod2::NoviceDecoratorsKit() {
     dbi.Select(JorvikMod2, "NoviceDecoratorsKitRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Novice Decorator''s Kit', 'Object from Jorvik MOD',        293,               8,          90,        2531,               10,                       1,        1,          0,           'art/2D/Items/decoration_kit_small.png') RETURNING ID");
   }
