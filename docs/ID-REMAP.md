@@ -83,6 +83,51 @@ script references ability 23 or any ability id: the only "SkillTypeID" mentions 
 `tools/check_data_ids.py` now fails on any duplicate ability id, skill id, or pack-range object id in
 the shipped data. Run it before every release.
 
+## 2.3.0: NPC statues removed (client datablock ceiling)
+
+**The ceiling.** The client gives every object type a `ShapeBaseImageData` datablock. Types without an
+explicit id are numbered automatically, counting up, and the count must stay **below 1016**: vanilla
+uses explicit datablock ids from 1016 (`revoke_ritual`, an `SFXProfile`) to 1023, and 1023 is the
+highest id a datablock can have. Going past it crashes the client while joining:
+
+```
+SimObject::setId() - trying to register SimObject with the same mId [0] two times!
+Previous obj: SFXProfile(revoke_ritual)
+```
+
+This happened with 2.2.1 together with the Containers mod. The last automatic id was 1015, for
+object type 2520, and 12 more types were still waiting (2521–2529, 2485, 2534, 3016), so that set
+needed ids up to about 1027.
+
+**The change.** 2.3.0 removes the 15 NPC statue object types, the ones the removed "NPC's" ability built
+(2504–2506, 2508–2515, 2521–2523, 2534):
+- their registrations, recipe callbacks and functions in `mods/JorvikModv2/mod.cs`;
+- their `cm_objects.xml` definitions;
+- their 2D icons in the client modpack;
+- their ids in the manifest's `objectTypeIds`.
+
+Their 3D models are base-game models and were never shipped by this pack.
+
+| | before (2.2.1) | after (2.3.0) |
+|---|---|---|
+| Object types the scripts register | 102 | **87** |
+| Pack object definitions in `cm_objects.xml` | 84 | **69** |
+
+**The margin it leaves.** This estimate comes from the crash log above, not from a measured client run.
+With Containers installed, removing 15 types brings the highest automatic id from about 1027 down to about
+**1012**, which leaves about **3 free ids (1013–1015)**. Other mods that add object types use up the same
+budget.
+
+**Adding objects later.** Every new object type, in this pack or in any mod installed alongside it, uses
+one id from that budget. Before adding objects, check the client log of a join with the full intended mod
+set: the highest automatic `ShapeBaseImageData` id must stay below 1016.
+
+**Not regenerated here.** The framework export files under `data/` (`objects_types.xml`,
+`recipe.xml`, `recipe_requirement.xml`) and under `yolauncher/modpack/data/` are not shipped by the
+manifest, and they still list the statues. A host that builds its client modpack from them needs to
+re-export after updating; hosts that generate the client tree on the server, as Rampart does, are
+unaffected.
+
 ## Existing servers
 
 What is known:
