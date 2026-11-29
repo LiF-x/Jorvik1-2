@@ -62,11 +62,26 @@ All other Jorvik entries in `cm_objects.xml` already used the id the script regi
     stamp) are not placed in the world and do not need an entry.
 - **`skill_types.xml`: JorvikModv2's ability additions copied in**, as the standalone JorvikModv2 makes
   them: the "Metal Tools" ability renamed to "Metal Tools and Coins" with the metal scissors and stamp as
-  tools (2536, 2537); ability 144 renamed "Open/Close"; the "NPC's" creation ability (id 23) for the
-  statues; and the object-type lists for the modular pieces, roofs, carts, siege tower, torches,
+  tools (2536, 2537); ability 144 renamed "Open/Close"; and the object-type lists for the modular pieces, roofs, carts, siege tower, torches,
   candles, gate, longhouse, church and sanctum. One id was translated: the standalone data names the base
   Small Wooden Floor by its old id 2473, which this pack writes as **2569** (see the table above).
   Every object id now referenced in `skill_types.xml` is either vanilla or registered by the scripts.
+
+## 2.2.1: NPC statue ability removed
+
+2.2.0 also copied the standalone JorvikModv2's "NPC's" creation ability for the animal and NPC statues.
+That ability uses **id 23, which vanilla already uses** for "a Camp". The client refuses to start on a
+duplicate ability id ("Can't startup: failed to load skills/abilities"; the game log says
+`AbilityManager::_parseXmlAbilityNode() - ability already initialized (id=23)`).
+
+2.2.1 removes that one ability. Every other JorvikModv2 ability addition stays. The statue objects
+(2504–2515, 2521–2523, 2534) are still registered and defined; only the ability to build them in game
+is left out until it has an ability id that is free in vanilla and that the authors confirm. Neither
+script references ability 23 or any ability id: the only "SkillTypeID" mentions in
+`mods/JorvikModv2/mod.cs` are commented-out recipe SQL, so choosing a new id needs no script change.
+
+`tools/check_data_ids.py` now fails on any duplicate ability id, skill id, or pack-range object id in
+the shipped data. Run it before every release.
 
 ## Existing servers
 

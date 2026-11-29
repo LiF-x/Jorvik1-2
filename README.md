@@ -109,3 +109,11 @@ folder case, or icons will silently fail to load on Linux while still working on
 ## License
 
 GNU General Public License v3.0 — see [LICENSE](LICENSE).
+
+## Checking the data before a release
+
+```
+python3 tools/check_data_ids.py
+```
+
+Fails (exit 1) on duplicate ability ids, skill ids or pack object ids in `data/`. A duplicate ability id stops the client from starting.
