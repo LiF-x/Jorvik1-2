@@ -3526,30 +3526,6 @@
 					<sstam_spent>30</sstam_spent>
 				</results>
 			</ability>
-      <ability lvl="90" name="NPC's" type="Create" id="23">
-				<duration const="10 20" />
-				<ability_skill_mult>600</ability_skill_mult>
-				<entities>
-					<entity type="cell">
-						<ent_reqs>
-							<ent_req type="claim" usage_type="build" />
-						</ent_reqs>
-					</entity>
-					<entity type="complex_obj">
-						<ent_reqs>
-							<ent_req type="state">incomplete</ent_req>
-							<ent_req type="object_type_id">2504 2505 2506 2508 2509 2510 2511 2512 2513 2514 2515 2521 2522 2523 2534</ent_req>
-							<ent_req type="claim" usage_type="build" />
-						</ent_reqs>
-					</entity>
-				</entities>
-				<requirements />
-				<results>
-					<animation>pray</animation>
-					<sound>player_perform</sound>
-					<sstam_spent>50</sstam_spent>
-				</results>
-			</ability>
 		</abilities>
 	</row>
 	<row>
