@@ -11,8 +11,9 @@ The JorvikModv2 script in this pack registers its objects under the ids in the
 - 18 JorvikModv2 objects had their definition under an id the script does not register them under.
 
 2.2.0 moves those 18 definitions to the ids the scripts register. JorvikMod keeps 2400–2413 unchanged.
-Nothing else in the shipped data references the moved ids: `skill_types.xml` refers to 2404, 2409
-and 2410, which are JorvikMod objects and keep their ids.
+Before the change nothing else in the shipped data referenced the moved ids (`skill_types.xml` named
+only JorvikMod's 2404, 2409 and 2410). The JorvikModv2 abilities copied into `skill_types.xml` in 2.2.0
+use the new ids (see below).
 
 Matching rule: by object name from each script's `ObjectsTypes` registration, and for the modular pieces
 by name plus level (the script files base pieces under parent 2473 "Modular Constructions" and "lvl 1"
@@ -44,16 +45,28 @@ pieces under 2480 "Modular Constructions lvl 1"). Never by position.
 All other Jorvik entries in `cm_objects.xml` already used the id the script registers (including all
 "lvl 1" pieces 2481–2484, 2495–2499, 2544–2548) and are unchanged.
 
-## Not changed: needs the authors
+## Other data changes in 2.2.0 (owner decisions)
 
-- **2519 "Horse cart"**: defined in `cm_objects.xml`, but no script registers 2519. The script's cart
-  is 3016 "Wood Cart", which has its own entry ("Horse cart LOG/wood"). Left as it was.
-- **No `cm_objects.xml` entry**: 2403 "Small wooden shed" and 2407 "Wooden Barricade" (JorvikMod),
-  2501 "Wall Torch" and 2503 "Small Candle" (JorvikModv2, parent 1902). The category ids (2473, 2480)
-  and the inventory items (books, kits, sheets, blanks, scissors, stamp) are not placed in the world
-  and do not need an entry.
-- `skill_types.xml` in this pack does not carry several ability additions that the standalone
-  JorvikModv2 makes for its modular pieces and carts. Not changed here.
+- **2404 "Stone Gate 2x1" → 2554 "Stone Gate"**: confirmed by the authors.
+- **2519 "Horse cart" removed** from `cm_objects.xml`. No script registers 2519; the scripts' cart is
+  3016 "Wood Cart", which keeps its own definition.
+- **Definitions for objects that had none**:
+  - 2403 "Small Wooden Shed" (JorvikMod): already defined in this pack's `cm_objects.xml` at 2403.
+    It was miscounted as missing in an earlier revision of this note; no change was needed.
+  - 2407 "Wooden Barricade" (JorvikMod, parent 1902), 2501 "Wall Torch" and 2503 "Small Candle"
+    (JorvikModv2, parent 1902): **no definition exists** for these ids in this pack, in the standalone
+    JorvikMod or in the standalone JorvikModv2. Their parent-1637 counterparts (2406, 2500, 2502) are
+    defined. Nothing was invented; they remain without a `cm_objects.xml` entry until the authors provide
+    one.
+  - The category ids (2473, 2480) and the inventory items (books, kits, sheets, blanks, scissors,
+    stamp) are not placed in the world and do not need an entry.
+- **`skill_types.xml`: JorvikModv2's ability additions copied in**, as the standalone JorvikModv2 makes
+  them: the "Metal Tools" ability renamed to "Metal Tools and Coins" with the metal scissors and stamp as
+  tools (2536, 2537); ability 144 renamed "Open/Close"; the "NPC's" creation ability (id 23) for the
+  statues; and the object-type lists for the modular pieces, roofs, carts, siege tower, torches,
+  candles, gate, longhouse, church and sanctum. One id was translated: the standalone data names the base
+  Small Wooden Floor by its old id 2473, which this pack writes as **2569** (see the table above).
+  Every object id now referenced in `skill_types.xml` is either vanilla or registered by the scripts.
 
 ## Existing servers
 
