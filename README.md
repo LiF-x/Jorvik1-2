@@ -26,6 +26,12 @@ matching Yo Launcher client modpack.
 > (Earlier instructions linked `LiF-x/JorvikMod/releases` — that is the old, incompatible
 > repo; do not use it.)
 
+### Not compatible with
+
+- **JorvikMod** and **JorvikModv2**: this pack already contains both.
+- **Church**: Church adds the same building as this pack's Sanctum of the Sleeper, under the same
+  object id (2485). Install one or the other. The manifest declares this, so Rampart refuses the pair.
+
 ---
 
 ## Installation

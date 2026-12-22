@@ -199,6 +199,50 @@ overflows it. Re-run the tool after adding or re-modelling a movable object.
 `ShapeBaseImageData id=` line above 975 and no crash. Once confirmed, the object types removed in 2.3.0
 and 2.4.0 can come back.
 
+## 2.5.0: removed content restored
+
+2.4.1 moved this pack's carried-object images out of the client's shared id range, and a client join
+confirmed it. 2.5.0 brings back what 2.3.0 and 2.4.0 removed to fit that range:
+
+| ids | objects |
+|---|---|
+| 2504-2506, 2508-2515, 2521-2523, 2534 | the 15 NPC and animal statues |
+| 2524-2526 | Small Wooden Pier, Pier T, Pier L |
+| 2527 | Wattle Wicket |
+| 2528 | Idol Cross |
+| 2529 | Wooden Church (JorvikModv2's; JorvikMod's 2410 also stays) |
+| 2485 | Sanctum of the Sleeper |
+
+Restored as they were before removal: script registrations, recipes and functions in
+`mods/JorvikModv2/mod.cs`, `cm_objects` definitions, `skill_types` ability-list tokens, models, icons
+and manifest ids.
+
+**None of them ever used the shared range.** All 22 are registered with `IsMovableObject = 0`, so the
+client never generated an image for them, and `carryImages.cs` is unchanged (40 images). Of everything
+2.3.0 and 2.4.0 removed, only the Horse cart (3016) was movable. 2.3.0's set overflowed by that one id,
+so the 2.3.0 estimate and 2.4.0's "measured budget" both overstated what had to go.
+
+**The statues' build ability is back as id 359.** It was dropped in 2.2.1 because it reused vanilla's
+ability id 23 ("a Camp"), which stops the client from starting. 359 is the first id above vanilla's
+highest (358); no LiF-x mod adds abilities. Same definition otherwise: "NPC's", level 90, pray
+animation, 50 stamina, builds the 15 statues. `tools/check_data_ids.py` passes (323 unique abilities).
+
+**Church is declared incompatible.** The Church mod adds the same building as the Sanctum of the
+Sleeper under the same id, 2485. The manifest now has `"incompatibleWith": ["LiF-x/Church"]`, so
+Rampart refuses the pair with a clear message rather than an id collision.
+
+**Not restored: 3016 Horse cart LOG/wood** and its `HarnessedWoodHorseCart` datablock (702). Id 3016
+belongs to the LogCart mod's cart, which provides the log cart; bringing Jorvik's back would make the
+two mods impossible to install together.
+
+**Checked:** the transforms reproduce `data/cm_objects.xml` exactly (576 objects) and `data/skill_types.xml`
+in every ability (323), with the one requirement-order difference in ability 97 that `main` already
+had.
+
+**Existing servers:** the restored ids are the same ids these objects had before 2.3.0/2.4.0, so a
+server's earlier data refers to the same objects. Whether pieces placed before their removal survived
+it depends on the server; see "Existing servers" below for how to check.
+
 ## Existing servers
 
 What is known:
