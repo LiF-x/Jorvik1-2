@@ -359,3 +359,12 @@ What an operator should do before upgrading a world that ran an earlier version:
   is first-in first-out, so the materials are in place when the game loads recipes (measured: 0 recipe
   inserts after the load, 0 mod recipes without materials). The old `…Requirements` callbacks are no
   longer called and can be deleted in a follow-up.
+
+## 2.5.3: materials survive Rampart's composer
+
+2.5.2 pointed each material at its recipe with `(SELECT MAX(ID) FROM recipe WHERE ResultObjectTypeID = …)`.
+The game's database runs that fine, but Rampart's composer models only `(SELECT MAX(col) FROM table)` (the
+LiFx framework's own form), so on a server Rampart composes, all 100 recipes came out without materials in
+the exported recipe_requirement.xml that players' clients receive. 2.5.3 uses the framework's form. The
+recipe and its materials are queued back to back from one function, so the newest recipe is always the one
+just inserted.

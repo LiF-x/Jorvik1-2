@@ -508,10 +508,10 @@ package LiFxJorvikConversion
 
   function LiFxJorvikConversion::SmallWoodenShed() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Shed', 'Object from Jorvik MOD pack \n CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK.', 32, 18, 60, 2403, 25, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/small_wooden_shed.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2403),  233, 0, 20, 4, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2403),  326, 0, 20, 40, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2403),  281, 0, 10, 40, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2403),  1356, 0, 20, 10, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  233, 0, 20, 4, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  326, 0, 20, 40, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  281, 0, 10, 40, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  1356, 0, 20, 10, 0)");
   }
   function LiFxJorvikConversion::SmallWoodenShedRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -528,9 +528,9 @@ package LiFxJorvikConversion
 
   function LiFxJorvikConversion::WoodenCross() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wooden Cross', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 34, 54, 60, 2400, 25, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/wooden_cross.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2400),  233, 0, 65, 2, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2400),  34, 0, 10, 40, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2400),  247, 0, 0, 1, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  233, 0, 65, 2, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  34, 0, 10, 40, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  247, 0, 0, 1, 0)");
   }
   function LiFxJorvikConversion::WoodenCrossRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -546,11 +546,11 @@ package LiFxJorvikConversion
 
     function LiFxJorvikConversion::WoodenBridge() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wooden Bridge', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 32, 18, 60, 2401, 10, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/wooden_bridge.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2401),  326, 0, 30, 18, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2401),  233, 0, 20, 4, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2401),  32, 0, 10, 15, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2401),  262, 0, 20, 8, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2401),  281, 0, 20, 40, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  326, 0, 30, 18, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  233, 0, 20, 4, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  32, 0, 10, 15, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  262, 0, 20, 8, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  281, 0, 20, 40, 0)");
   }
   function LiFxJorvikConversion::WoodenBridgeRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -568,10 +568,10 @@ package LiFxJorvikConversion
 
   function LiFxJorvikConversion::StoneBridge() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Stone Bridge', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 32, 19, 60, 2402, 10, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/stone_bridge.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2402),  269, 0, 30, 100, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2402),  233, 0, 20, 8, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2402),  32, 0, 10, 15, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2402),  528, 0, 20, 40, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  269, 0, 30, 100, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  233, 0, 20, 8, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  32, 0, 10, 15, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  528, 0, 20, 40, 0)");
   }
   function LiFxJorvikConversion::StoneBridgeRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -588,8 +588,8 @@ package LiFxJorvikConversion
 
     function LiFxJorvikConversion::MetalCage() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Metal Cage', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 32, 19, 60, 2404, 35, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/metal_cage.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2404),  282, 0, 20, 4, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2404),  283, 0, 20, 2, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  282, 0, 20, 4, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  283, 0, 20, 2, 0)");
   }
   function LiFxJorvikConversion::MetalCageRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -604,10 +604,10 @@ package LiFxJorvikConversion
 
     function LiFxJorvikConversion::WoodenPier() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wooden Pier', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 32, 18, 60, 2405, 10, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/wooden_pier.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2405),  326, 0, 30, 18, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2405),  233, 0, 20, 8, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2405),  32, 0, 10, 25, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2405),  281, 0, 10, 40, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  326, 0, 30, 18, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  233, 0, 20, 8, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  32, 0, 10, 25, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  281, 0, 10, 40, 0)");
   }
   function LiFxJorvikConversion::WoodenPierRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -624,8 +624,8 @@ package LiFxJorvikConversion
 
     function LiFxJorvikConversion::WoodenBarricadeA() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wooden Barricade', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 36, 18, 60, 2406, 40, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/wooden_barricade.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2406),  233, 0, 20, 3, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2406),  1356, 0, 20, 4, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  233, 0, 20, 3, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  1356, 0, 20, 4, 0)");
   }
   function LiFxJorvikConversion::WoodenBarricadeRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -639,10 +639,10 @@ package LiFxJorvikConversion
   }
     function LiFxJorvikConversion::StoneAltar() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Stone Altar', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 32, 19, 60, 2408, 10, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/stone_altar.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2408),  269, 0, 30, 80, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2408),  32, 0, 10, 10, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2408),  528, 0, 20, 30, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2408),  270, 0, 20, 4, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  269, 0, 30, 80, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  32, 0, 10, 10, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  528, 0, 20, 30, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  270, 0, 20, 4, 0)");
   }
   function LiFxJorvikConversion::StoneAltarRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -659,10 +659,10 @@ package LiFxJorvikConversion
 
     function LiFxJorvikConversion::WoodenTowerHouse() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wooden Tower House', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 36, 18, 60, 2409, 10, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/wooden_house_with_tower.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2409),  233, 0, 30, 200, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2409),  281, 0, 10, 400, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2409),  286, 0, 10, 1, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2409),  326, 0, 5, 230, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  233, 0, 30, 200, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  281, 0, 10, 400, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  286, 0, 10, 1, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  326, 0, 5, 230, 0)");
   }
   function LiFxJorvikConversion::WoodenTowerHouseRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -679,11 +679,11 @@ package LiFxJorvikConversion
 
     function LiFxJorvikConversion::WoodenChurch() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wooden Church', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 32, 19, 60, 2410, 35, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/wooden_church.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2410),  233, 0, 30, 250, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2410),  281, 0, 10, 400, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2410),  286, 0, 10, 2, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2410),  288, 0, 5, 6, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2410),  326, 0, 5, 280, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  233, 0, 30, 250, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  281, 0, 10, 400, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  286, 0, 10, 2, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  288, 0, 5, 6, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  326, 0, 5, 280, 0)");
   }
   function LiFxJorvikConversion::WoodenChurchRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -701,10 +701,10 @@ package LiFxJorvikConversion
 
     function LiFxJorvikConversion::WoodenPierT() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wooden Pier T', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 32, 18, 60, 2411, 10, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/pier_T.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2411),  326, 0, 30, 36, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2411),  233, 0, 20, 16, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2411),  32, 0, 10, 50, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2411),  281, 0, 10, 80, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  326, 0, 30, 36, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  233, 0, 20, 16, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  32, 0, 10, 50, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  281, 0, 10, 80, 0)");
   }
   function LiFxJorvikConversion::WoodenPierTRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -721,10 +721,10 @@ package LiFxJorvikConversion
 
     function LiFxJorvikConversion::WoodenPierL() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wooden Pier L', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 32, 18, 60, 2412, 10, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/pier_L.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2412),  326, 0, 30, 36, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2412),  233, 0, 20, 16, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2412),  32, 0, 10, 50, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2412),  281, 0, 10, 80, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  326, 0, 30, 36, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  233, 0, 20, 16, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  32, 0, 10, 50, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  281, 0, 10, 80, 0)");
   }
   function LiFxJorvikConversion::WoodenPierLRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -741,8 +741,8 @@ package LiFxJorvikConversion
 
     function LiFxJorvikConversion::StoneTombCross() {
     dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Stone tomb with cross', 'Object from Jorvik MOD pack CONVERTED TO LIFX AND YO LAUNCHER FRAMEWORK', 32, 19, 60, 2413, 10, 1, 0, 0, 'yolauncher/modpack/mods/Jorvik/art/2D/recipes/stone_tomb_with_cross.png')");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2413),  269, 0, 30, 50, 0)");
-    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2413),  528, 0, 20, 20, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  269, 0, 30, 50, 0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe`),  528, 0, 20, 20, 0)");
   }
   function LiFxJorvikConversion::StoneTombCrossRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
