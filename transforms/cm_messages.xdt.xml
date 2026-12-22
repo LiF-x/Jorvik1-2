@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings this pack's client GUIs ask for: heraldry symbols 65-70 (LiFxheraldryDialog.gui) and the Server Rules
+     button (5207). Remove-then-Insert keeps one copy whether or not the base file already has them. -->
+<strings xmlns:xdt="http://schemas.microsoft.com/XML-Document-Transform">
+  <string id="5201" xdt:Locator="Match(id)" xdt:Transform="Remove" />
+  <string id="5202" xdt:Locator="Match(id)" xdt:Transform="Remove" />
+  <string id="5203" xdt:Locator="Match(id)" xdt:Transform="Remove" />
+  <string id="5204" xdt:Locator="Match(id)" xdt:Transform="Remove" />
+  <string id="5205" xdt:Locator="Match(id)" xdt:Transform="Remove" />
+  <string id="5206" xdt:Locator="Match(id)" xdt:Transform="Remove" />
+  <string id="5207" xdt:Locator="Match(id)" xdt:Transform="Remove" />
+  <string id="5201" xdt:Transform="Insert">Allfather</string>
+  <string id="5202" xdt:Transform="Insert">Deer Head</string>
+  <string id="5203" xdt:Transform="Insert">Cross</string>
+  <string id="5204" xdt:Transform="Insert">Oak Tree</string>
+  <string id="5205" xdt:Transform="Insert">Rose</string>
+  <string id="5206" xdt:Transform="Insert">Lys</string>
+  <string id="5207" xdt:Transform="Insert">Server Rules</string>
+</strings>

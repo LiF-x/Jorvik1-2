@@ -100,6 +100,7 @@ package JorvikMod2
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesSmallWoodenPierT(), JorvikMod2);
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesSmallWoodenPierL(), JorvikMod2);
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesWattleWicket(), JorvikMod2);
+    LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesWoodCart(), JorvikMod2);
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesIdolCross(), JorvikMod2);
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesWoodenChurch2(), JorvikMod2);
     LiFx::registerObjectsTypes(JorvikMod2::ObjectsTypesSanctumoftheSleeper(), JorvikMod2);
@@ -185,6 +186,7 @@ package JorvikMod2
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, SmallWoodenPierT, JorvikMod2);
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, SmallWoodenPierL, JorvikMod2);
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, WattleWicket, JorvikMod2);
+    LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, WoodCart, JorvikMod2);
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, IdolCross, JorvikMod2);
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, WoodenChurch, JorvikMod2);
     LiFx::registerCallback($LiFx::hooks::onInitServerDBChangesCallbacks, SanctumoftheSleeper, JorvikMod2);
@@ -253,7 +255,10 @@ package JorvikMod2
   }
   function JorvikMod2::FlagPvP() {
                                    //dbi.update("INSERT IGNORE INTO `recipe` VALUES (NULL,      Name,                 Description,      StartingToolsID,   SkillTypeID, SkillLvl, ResultObjectTypeID, SkillDepends,       Quantity, Autorepeat, isBluePrint, ImagePath)
-    dbi.Select(JorvikMod2, "FlagPvPRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Flag PvP', 'Object from Jorvik MOD',        32,               19,          100,        2452,               20,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/flag_pvp.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Flag PvP', 'Object from Jorvik MOD',        32,               19,          100,        2452,               20,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/flag_pvp.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2452),  234,                  0,       30,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2452),  264,                  0,       30,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2452),  262,                  0,       10,         1,       0)");
   }
   function JorvikMod2::FlagPvPRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -300,7 +305,10 @@ package JorvikMod2
   }
   function JorvikMod2::FlagPvE() {
                                    //dbi.update("INSERT IGNORE INTO `recipe` VALUES (NULL,      Name,                 Description,      StartingToolsID,   SkillTypeID, SkillLvl, ResultObjectTypeID, SkillDepends,       Quantity, Autorepeat, isBluePrint, ImagePath)
-    dbi.Select(JorvikMod2, "FlagPvERequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Flag PvE', 'Object from Jorvik MOD',        32,               19,          100,        2453,               20,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/flag_pvp.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Flag PvE', 'Object from Jorvik MOD',        32,               19,          100,        2453,               20,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/flag_pvp.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2453),  234,                  0,       30,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2453),  264,                  0,       30,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2453),  262,                  0,       10,         1,       0)");
   }
   function JorvikMod2::FlagPvERequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -347,7 +355,12 @@ package JorvikMod2
   }
   function JorvikMod2::Longhouse() {
                                    //dbi.update("INSERT IGNORE INTO `recipe` VALUES (NULL,      Name,                 Description,      StartingToolsID,   SkillTypeID, SkillLvl, ResultObjectTypeID, SkillDepends,       Quantity, Autorepeat, isBluePrint, ImagePath)
-    dbi.Select(JorvikMod2, "LonghouseRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Longhouse', 'Object from Jorvik MOD',        32,               20,          60,        2543,               20,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/long_house.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Longhouse', 'Object from Jorvik MOD',        32,               20,          60,        2543,               20,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/long_house.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2543),  233,                  0,       30,         500,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2543),  326,                  0,       20,         300,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2543),  281,                  0,       30,         1000,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2543),  286,                  0,       20,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2543),  241,                  0,       20,         1500,       0)");
   }
   function JorvikMod2::LonghouseRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -396,7 +409,11 @@ package JorvikMod2
   }
   function JorvikMod2::StoneGate() {
                                    //dbi.update("INSERT IGNORE INTO `recipe` VALUES (NULL,      Name,                 Description,      StartingToolsID,   SkillTypeID, SkillLvl, ResultObjectTypeID, SkillDepends,       Quantity, Autorepeat, isBluePrint, ImagePath)
-    dbi.Select(JorvikMod2, "StoneGateRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Stone Gate', 'Object from Jorvik MOD',        32,               19,          60,        2554,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/stone_gate.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Stone Gate', 'Object from Jorvik MOD',        32,               19,          60,        2554,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/stone_gate.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2554),  269,                  0,       30,         50,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2554),  235,                  0,       30,         30,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2554),  244,                  0,       30,         400,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2554),  1356,                  0,       30,         20,       0)");
   }
   function JorvikMod2::StoneGateRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -444,7 +461,11 @@ package JorvikMod2
   }
   function JorvikMod2::SmallWoodenBridge() {
                                    //dbi.update("INSERT IGNORE INTO `recipe` VALUES (NULL,      Name,                 Description,      StartingToolsID,   SkillTypeID, SkillLvl, ResultObjectTypeID, SkillDepends,                  Quantity,Autorepeat,isBluePrint,           ImagePath)
-    dbi.Select(JorvikMod2, "SmallWoodenBridgeRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Bridge', 'Object from Jorvik MOD',        32,               18,          60,        2455,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_bridge.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Bridge', 'Object from Jorvik MOD',        32,               18,          60,        2455,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_bridge.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2455),  1356,                  0,       10,         10,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2455),  233,                  0,       20,         10,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2455),  235,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2455),  281,                  0,       10,         30,       0)");
   }
   function JorvikMod2::SmallWoodenBridgeRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -493,7 +514,9 @@ package JorvikMod2
   }
   function JorvikMod2::SmallStoneBridge() {
                                    //dbi.update("INSERT IGNORE INTO `recipe` VALUES (NULL,      Name,                 Description,      StartingToolsID,   SkillTypeID, SkillLvl, ResultObjectTypeID, SkillDepends,                  Quantity,Autorepeat,isBluePrint,           ImagePath)
-    dbi.Select(JorvikMod2, "SmallStoneBridgeRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Stone Gate', 'Object from Jorvik MOD',        32,               18,          60,        2456,               35,                       0,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_bridge.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Stone Gate', 'Object from Jorvik MOD',        32,               18,          60,        2456,               35,                       0,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_bridge.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2456),  269,                  0,       40,         100,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2456),  244,                  0,       10,         600,       0)");
   }
   function JorvikMod2::SmallStoneBridgeRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -2617,6 +2640,38 @@ package JorvikMod2
       AllowExportFromGreen = 0; // Not in use
    };
   }
+  function JorvikMod2::ObjectsTypesWoodCart() {
+    return new ScriptObject(ObjectsTypesWoodCart : ObjectsTypes)
+    {
+      id = 3017; // was 3016 before 2.4.0; 3016 is LogCart's 
+      ObjectName = "Wood Cart"; 
+      ParentID = 77; 
+      IsContainer = 1;
+      IsMovableObject = 1; 
+      IsUnmovableobject = 0; 
+      IsTool = 0; 
+      IsDevice = 0; 
+      IsDoor = 0; 
+      IsPremium = 0; 
+      MaxContSize = 3000000;
+      Length = 7;  
+      MaxStackSize = 0; 
+      UnitWeight = 10000; 
+      BackgrndImage = "art/images/universal"; 
+      WorkAreaTop = 0;
+      WorkAreaLeft = 0;
+      WorkAreaWidth = 0;
+      WorkAreaHeight = 0;
+      BtnCloseTop = 0;
+      BtnCloseLeft = 0;
+      FaceImage = "yolauncher/modpack/mods/Jorvik2/art/2D/Objects/wood_cart.png";
+      Description = "Object from Jorvik MOD"; 
+      BasePrice = 135600; 
+      OwnerTimeout = 30; 
+      AllowExportFromRed = 0; // Not in use
+      AllowExportFromGreen = 0; // Not in use
+   };
+  }
   function JorvikMod2::ObjectsTypesWattleWicket() {
     return new ScriptObject(ObjectsTypesWattleWicket : ObjectsTypes)
     {
@@ -3130,7 +3185,11 @@ package JorvikMod2
    };
   }
   function JorvikMod2::LargeWoodenBridge() {
-    dbi.Select(JorvikMod2, "LargeWoodenBridgeRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Large Wooden Bridge', 'Object from Jorvik MOD',        32,               18,          60,        2457,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/large_wooden_bridge.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Large Wooden Bridge', 'Object from Jorvik MOD',        32,               18,          60,        2457,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/large_wooden_bridge.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2457),  1356,                  0,       10,         15,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2457),  233,                  0,       20,         12,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2457),  235,                  0,       10,         50,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2457),  281,                  0,       10,         60,       0)");
   }
   function JorvikMod2::LargeWoodenBridgeRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3145,7 +3204,9 @@ package JorvikMod2
     dbi.remove(%resultSet);
     %resultSet.delete();
   }  function JorvikMod2::LargeStoneBridge() {
-    dbi.Select(JorvikMod2, "LargeStoneBridgeRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Large Stone Bridge', 'Object from Jorvik MOD',        32,               19,          60,        2458,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/large_stone_bridge.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Large Stone Bridge', 'Object from Jorvik MOD',        32,               19,          60,        2458,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/large_stone_bridge.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2458),  269,                  0,       40,         200,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2458),  244,                  0,       10,         1200,       0)");
   }
   function JorvikMod2::LargeStoneBridgeRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3157,7 +3218,9 @@ package JorvikMod2
     dbi.remove(%resultSet);
     %resultSet.delete();
   }  function JorvikMod2::LargeStoneBridgeEnd() {
-    dbi.Select(JorvikMod2, "LargeStoneBridgeEndRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Large Stone Bridge End', 'Object from Jorvik MOD',        32,               19,          60,        2459,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/large_stone_bridge_end.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Large Stone Bridge End', 'Object from Jorvik MOD',        32,               19,          60,        2459,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/large_stone_bridge_end.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2459),  269,                  0,       40,         100,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2459),  244,                  0,       10,         600,       0)");
   }
   function JorvikMod2::LargeStoneBridgeEndRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3169,7 +3232,9 @@ package JorvikMod2
     dbi.remove(%resultSet);
     %resultSet.delete();
   }  function JorvikMod2::SmallStoneBridgeEnd() {
-    dbi.Select(JorvikMod2, "SmallStoneBridgeEndRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Stone Bridge End', 'Object from Jorvik MOD',        32,               19,          60,        2460,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_stone_bridge_end.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Stone Bridge End', 'Object from Jorvik MOD',        32,               19,          60,        2460,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_stone_bridge_end.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2460),  269,                  0,       40,         50,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2460),  244,                  0,       10,         300,       0)");
   }
   function JorvikMod2::SmallStoneBridgeEndRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3182,7 +3247,9 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallLogWall() {
-    dbi.Select(JorvikMod2, "SmallLogWallRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall', 'Object from Jorvik MOD',        32,               18,          30,        2561,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall', 'Object from Jorvik MOD',        32,               18,          30,        2561,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2561),  233,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2561),  234,                  0,       10,         15,       0)");
   }
   function JorvikMod2::SmallLogWallRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3195,7 +3262,8 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallWoodenPillar() {
-    dbi.Select(JorvikMod2, "SmallWoodenPillarRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pillar', 'Object from Jorvik MOD',        32,               18,          30,        2562,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pillar.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pillar', 'Object from Jorvik MOD',        32,               18,          30,        2562,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pillar.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2562),  233,                  0,       10,         1,       0)");
   }
   function JorvikMod2::SmallWoodenPillarRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3208,7 +3276,9 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallLogCornerWall() {
-    dbi.Select(JorvikMod2, "SmallLogCornerWallRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Corner Wall', 'Object from Jorvik MOD',        32,               18,          30,        2563,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_corner_wall.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Corner Wall', 'Object from Jorvik MOD',        32,               18,          30,        2563,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_corner_wall.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2563),  233,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2563),  234,                  0,       10,         30,       0)");
   }
   function JorvikMod2::SmallLogCornerWallRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3222,7 +3292,10 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallLogWallWithWindow() {
-    dbi.Select(JorvikMod2, "SmallLogWallWithWindowRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Window', 'Object from Jorvik MOD',        32,               18,          30,        2564,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_window.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Window', 'Object from Jorvik MOD',        32,               18,          30,        2564,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_window.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2564),  233,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2564),  234,                  0,       10,         12,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2564),  235,                  0,       10,         4,       0)");
   }
   function JorvikMod2::SmallLogWallWithWindowRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3237,7 +3310,11 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallLogWallWithShutters() {
-    dbi.Select(JorvikMod2, "SmallLogWallWithShuttersRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Shutters', 'Object from Jorvik MOD',        32,               18,          30,        2565,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_shutters.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Shutters', 'Object from Jorvik MOD',        32,               18,          30,        2565,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_shutters.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2565),  233,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2565),  1356,                  0,       10,         4,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2565),  234,                  0,       10,         12,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2565),  288,                  0,       10,         1,       0)");
   }
   function JorvikMod2::SmallLogWallWithShuttersRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3253,7 +3330,10 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallLogWallWithEntrance() {
-    dbi.Select(JorvikMod2, "SmallLogWallWithEntranceRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Entrance', 'Object from Jorvik MOD',        32,               18,          30,        2566,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_entrance.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Entrance', 'Object from Jorvik MOD',        32,               18,          30,        2566,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_entrance.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2566),  233,                  0,       10,         4,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2566),  1356,                  0,       10,         4,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2566),  234,                  0,       10,         8,       0)");
   }
   function JorvikMod2::SmallLogWallWithEntranceRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3268,7 +3348,11 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallLogWallWithDoor() {
-    dbi.Select(JorvikMod2, "SmallLogWallWithDoorRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Door', 'Object from Jorvik MOD',        32,               18,          30,        2567,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_door.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Door', 'Object from Jorvik MOD',        32,               18,          30,        2567,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_door.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2567),  233,                  0,       10,         4,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2567),  1356,                  0,       10,         10,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2567),  234,                  0,       10,         8,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2567),  286,                  0,       10,         1,       1)");
   }
   function JorvikMod2::SmallLogWallWithDoorRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3284,7 +3368,8 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallWoodenFloorEntrance() {
-    dbi.Select(JorvikMod2, "SmallWoodenFloorEntranceRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Floor Entrance', 'Object from Jorvik MOD',        32,               18,          30,        2568,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_floor_entrance.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Floor Entrance', 'Object from Jorvik MOD',        32,               18,          30,        2568,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_floor_entrance.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2568),  235,                  0,       10,         8,       0)");
   }
   function JorvikMod2::SmallWoodenFloorEntranceRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3297,7 +3382,8 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallWoodenFloor() {
-    dbi.Select(JorvikMod2, "SmallWoodenFloorRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Floor', 'Object from Jorvik MOD',        32,               18,          30,        2569,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_floor.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Floor', 'Object from Jorvik MOD',        32,               18,          30,        2569,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_floor.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2569),  235,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallWoodenFloorRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3310,7 +3396,9 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallLogWallSlopeRight() {
-    dbi.Select(JorvikMod2, "SmallLogWallSlopeRightRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall Slope Right', 'Object from Jorvik MOD',        32,               18,          30,        2474,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_slope_right.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall Slope Right', 'Object from Jorvik MOD',        32,               18,          30,        2474,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_slope_right.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2474),  234,                  0,       10,         5,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2474),  233,                  0,       10,         2,       0)");
   }
   function JorvikMod2::SmallLogWallSlopeRightRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3324,7 +3412,9 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallLogWallSlopeLeft() {
-    dbi.Select(JorvikMod2, "SmallLogWallSlopeLeftRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall Slope Left', 'Object from Jorvik MOD',        32,               18,          30,        2475,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_slope_left.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall Slope Left', 'Object from Jorvik MOD',        32,               18,          30,        2475,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_slope_left.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2475),  234,                  0,       10,         5,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2475),  233,                  0,       10,         2,       0)");
   }
   function JorvikMod2::SmallLogWallSlopeLeftRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3338,7 +3428,10 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallThatchRoof() {
-    dbi.Select(JorvikMod2, "SmallThatchRoofRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoof', 'Object from Jorvik MOD',        32,               18,          30,        2476,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoof', 'Object from Jorvik MOD',        32,               18,          30,        2476,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2476),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2476),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2476),  362,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallThatchRoofRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3353,7 +3446,10 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallThatchRoofRightEnd() {
-    dbi.Select(JorvikMod2, "SmallThatchRoofRightEndRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofRightEnd', 'Object from Jorvik MOD',        32,               18,          30,        2477,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_right_end.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofRightEnd', 'Object from Jorvik MOD',        32,               18,          30,        2477,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_right_end.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2477),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2477),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2477),  362,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallThatchRoofRightEndRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3368,7 +3464,10 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallThatchRoofLeftEnd() {
-    dbi.Select(JorvikMod2, "SmallThatchRoofLeftEndRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofLeftEnd', 'Object from Jorvik MOD',        32,               18,          30,        2478,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_left_end.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofLeftEnd', 'Object from Jorvik MOD',        32,               18,          30,        2478,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_left_end.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2478),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2478),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2478),  362,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallThatchRoofLeftEndRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3383,7 +3482,10 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallThatchRoofOuterCorner() {
-    dbi.Select(JorvikMod2, "SmallThatchRoofOuterCornerRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofOuterCorner', 'Object from Jorvik MOD',        32,               18,          30,        2479,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_outer_corner.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofOuterCorner', 'Object from Jorvik MOD',        32,               18,          30,        2479,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_outer_corner.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2479),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2479),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2479),  362,                  0,       10,         10,       0)");
   }
   function JorvikMod2::SmallThatchRoofOuterCornerRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3397,7 +3499,9 @@ package JorvikMod2
     dbi.remove(%resultSet);
     %resultSet.delete();
   }  function JorvikMod2::SmallLogWalllvl1() {
-    dbi.Select(JorvikMod2, "SmallLogWalllvl1Requirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall', 'Object from Jorvik MOD',        32,               18,          30,        2481,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_lvl1.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall', 'Object from Jorvik MOD',        32,               18,          30,        2481,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_lvl1.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2481),  233,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2481),  234,                  0,       10,         15,       0)");
   }
   function JorvikMod2::SmallLogWalllvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3410,7 +3514,8 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SmallWoodenPillarlvl1() {
-    dbi.Select(JorvikMod2, "SmallWoodenPillarlvl1Requirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pillar', 'Object from Jorvik MOD',        32,               18,          30,        2482,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pillar_lvl1.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pillar', 'Object from Jorvik MOD',        32,               18,          30,        2482,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pillar_lvl1.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2482),  233,                  0,       10,         1,       0)");
   }
   function JorvikMod2::SmallWoodenPillarlvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3423,7 +3528,9 @@ package JorvikMod2
     %resultSet.delete();
   }	  
   function JorvikMod2::SmallLogCornerWalllvl1() {
-    dbi.Select(JorvikMod2, "SmallLogCornerWallRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Corner Wall', 'Object from Jorvik MOD',        32,               18,          30,        2483,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_corner_wall_lvl1.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Corner Wall', 'Object from Jorvik MOD',        32,               18,          30,        2483,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_corner_wall_lvl1.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2483),  233,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2483),  234,                  0,       10,         30,       0)");
   }
   function JorvikMod2::SmallLogCornerWalllvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3437,7 +3544,10 @@ package JorvikMod2
     %resultSet.delete();
   }	  
   function JorvikMod2::SmallLogWallWithWindowlvl1() {
-    dbi.Select(JorvikMod2, "SmallLogWallWithWindowlvl1Requirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Window', 'Object from Jorvik MOD',        32,               18,          30,        2484,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_window_lvl1.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Window', 'Object from Jorvik MOD',        32,               18,          30,        2484,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_window_lvl1.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2484),  233,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2484),  234,                  0,       10,         12,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2484),  235,                  0,       10,         4,       0)");
   }
   function JorvikMod2::SmallLogWallWithWindowlvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3452,7 +3562,11 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallLogWallWithShutterslvl1() {
-    dbi.Select(JorvikMod2, "SmallLogWallWithShutterslvl1Requirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Shutters', 'Object from Jorvik MOD',        32,               18,          30,        2544,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_shutters_lvl1.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Shutters', 'Object from Jorvik MOD',        32,               18,          30,        2544,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_shutters_lvl1.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2544),  233,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2544),  1356,                  0,       10,         4,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2544),  234,                  0,       10,         12,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2544),  288,                  0,       10,         1,       0)");
   }
   function JorvikMod2::SmallLogWallWithShutterslvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3468,7 +3582,9 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallLogWallWithEntrancelvl1() {
-    dbi.Select(JorvikMod2, "SmallLogWallWithEntrancelvl1Requirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Entrance', 'Object from Jorvik MOD',        32,               18,          30,        2545,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_entrance_lvl1.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Entrance', 'Object from Jorvik MOD',        32,               18,          30,        2545,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_entrance_lvl1.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2545),  233,                  0,       10,         4,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2545),  1356,                  0,       10,         4,       0)");
   }
   function JorvikMod2::SmallLogWallWithEntrancelvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3482,7 +3598,11 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallLogWallWithDoorlvl1() {
-    dbi.Select(JorvikMod2, "SmallLogWallWithDoorlvl1Requirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Door', 'Object from Jorvik MOD',        32,               18,          30,        2546,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_door_lvl1.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Log Wall With Door', 'Object from Jorvik MOD',        32,               18,          30,        2546,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_log_wall_with_door_lvl1.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2546),  233,                  0,       10,         4,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2546),  1356,                  0,       10,         10,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2546),  234,                  0,       10,         8,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2546),  286,                  0,       10,         1,       1)");
   }
   function JorvikMod2::SmallLogWallWithDoorlvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3498,7 +3618,8 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallWoodenFloorEntrancelvl1() {
-    dbi.Select(JorvikMod2, "SmallWoodenFloorEntranceRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Floor Entrance', 'Object from Jorvik MOD',        32,               18,          30,        2547,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_floor_entrance_lvl1.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Floor Entrance', 'Object from Jorvik MOD',        32,               18,          30,        2547,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_floor_entrance_lvl1.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2547),  235,                  0,       10,         8,       0)");
   }
   function JorvikMod2::SmallWoodenFloorEntrancelvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3511,7 +3632,8 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallWoodenFloorlvl1() {
-    dbi.Select(JorvikMod2, "SmallWoodenFloorlvl1Requirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Floor', 'Object from Jorvik MOD',        32,               18,          30,        2548,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_floor_lvl1.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Floor', 'Object from Jorvik MOD',        32,               18,          30,        2548,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_floor_lvl1.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2548),  235,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallWoodenFloorlvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3524,7 +3646,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallWoodenStairs() {
-    dbi.Select(JorvikMod2, "SmallWoodenStairsRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Stairs', 'Object from Jorvik MOD',        32,               18,          30,        2549,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_stairs.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Stairs', 'Object from Jorvik MOD',        32,               18,          30,        2549,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_stairs.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2549),  324,                  0,       30,         6,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2549),  327,                  0,       20,         15,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2549),  281,                  0,       30,         20,       0)");
   }
   function JorvikMod2::SmallWoodenStairsRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3539,7 +3664,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallThatchRoofTop() {
-    dbi.Select(JorvikMod2, "SmallThatchRoofTopRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofTop', 'Object from Jorvik MOD',        32,               18,          30,        2550,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_top.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofTop', 'Object from Jorvik MOD',        32,               18,          30,        2550,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_top.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2550),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2550),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2550),  362,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallThatchRoofTopRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3554,7 +3682,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallThatchRoofOuterCornerTop() {
-    dbi.Select(JorvikMod2, "SmallThatchRoofOuterCornerTopRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofOuterCornerTop', 'Object from Jorvik MOD',        32,               18,          30,        2551,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_outer_corner_top.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofOuterCornerTop', 'Object from Jorvik MOD',        32,               18,          30,        2551,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_outer_corner_top.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2551),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2551),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2551),  362,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallThatchRoofOuterCornerTopRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3569,7 +3700,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallThatchRoofTopLeftEnd() {
-    dbi.Select(JorvikMod2, "SmallThatchRoofTopLeftEndRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofTopLeftEnd', 'Object from Jorvik MOD',        32,               18,          30,        2493,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_top_left_end.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofTopLeftEnd', 'Object from Jorvik MOD',        32,               18,          30,        2493,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_top_left_end.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2493),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2493),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2493),  362,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallThatchRoofTopLeftEndRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3584,7 +3718,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallThatchRoofTopRightEnd() {
-    dbi.Select(JorvikMod2, "SmallThatchRoofTopRightEndRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofTopRightEnd', 'Object from Jorvik MOD',        32,               18,          30,        2494,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_top_right_end.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofTopRightEnd', 'Object from Jorvik MOD',        32,               18,          30,        2494,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_top_right_end.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2494),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2494),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2494),  362,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallThatchRoofTopRightEndRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3599,7 +3736,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallThatchRooflvl1() {
-    dbi.Select(JorvikMod2, "SmallThatchRooflvl1Requirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoof', 'Object from Jorvik MOD',        32,               18,          30,        2495,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoof', 'Object from Jorvik MOD',        32,               18,          30,        2495,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2495),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2495),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2495),  362,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallThatchRooflvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3614,7 +3754,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallThatchRoofOuterCornerlvl1() {
-    dbi.Select(JorvikMod2, "SmallThatchRoofOuterCornerlvl1Requirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofOuterCorner', 'Object from Jorvik MOD',        32,               18,          30,        2496,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_outer_corner.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofOuterCorner', 'Object from Jorvik MOD',        32,               18,          30,        2496,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_outer_corner.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2496),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2496),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2496),  362,                  0,       10,         10,       0)");
   }
   function JorvikMod2::SmallThatchRoofOuterCornerlvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3629,7 +3772,8 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallWoodenRailing() {
-    dbi.Select(JorvikMod2, "SmallWoodenRailingRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Railing', 'Object from Jorvik MOD',        32,               18,          30,        2497,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_railing.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Railing', 'Object from Jorvik MOD',        32,               18,          30,        2497,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_railing.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2497),  235,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallWoodenRailingRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3642,7 +3786,8 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallWoodenRailinglvl1() {
-    dbi.Select(JorvikMod2, "SmallWoodenRailinglvl1Requirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Railing', 'Object from Jorvik MOD',        32,               18,          30,        2498,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_railing_lvl1.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Railing', 'Object from Jorvik MOD',        32,               18,          30,        2498,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_railing_lvl1.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2498),  235,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallWoodenRailinglvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3655,7 +3800,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallThatchRoofOuterCornerToplvl1() {
-    dbi.Select(JorvikMod2, "SmallThatchRoofOuterCornerToplvl1Requirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofOuterCornerTop', 'Object from Jorvik MOD',        32,               18,          30,        2499,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_outer_corner_top.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoofOuterCornerTop', 'Object from Jorvik MOD',        32,               18,          30,        2499,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_outer_corner_top.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2499),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2499),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2499),  362,                  0,       10,         5,       0)");
   }
   function JorvikMod2::SmallThatchRoofOuterCornerToplvl1Requirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3670,7 +3818,8 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::WallTorch() {
-    dbi.Select(JorvikMod2, "WallTorchRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wall Torch', 'Object from Jorvik MOD',        NULL,               62,          0,        2500,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wall_torch.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wall Torch', 'Object from Jorvik MOD',        NULL,               62,          0,        2500,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wall_torch.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2500),  1634,                  0,       90,         1,       0)");
   }
   function JorvikMod2::WallTorchRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3683,7 +3832,8 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallCandle() {
-    dbi.Select(JorvikMod2, "SmallCandleRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Candle', 'Object from Jorvik MOD',        NULL,               62,          0,        2502 ,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_candle.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Candle', 'Object from Jorvik MOD',        NULL,               62,          0,        2502 ,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_candle.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2502),  1634,                  0,       90,         1,       0)");
   }
   function JorvikMod2::SmallCandleRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3696,7 +3846,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::AurochsCowstand() {
-    dbi.Select(JorvikMod2, "AurochsCowstandRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Cow (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2504,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_cow.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Cow (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2504,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_cow.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2504),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2504),  342,                  0,       10,         100,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2504),  1046,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2504),  427,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2504),  386,                  0,       10,         200,       0)");
   }
   function JorvikMod2::AurochsCowstandRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3713,7 +3868,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::AurochsCoweat() {
-    dbi.Select(JorvikMod2, "AurochsCoweatRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Cow (eat)', 'Object from Jorvik MOD',        NULL,                62,          0,        2505,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_cow.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Cow (eat)', 'Object from Jorvik MOD',        NULL,                62,          0,        2505,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_cow.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2505),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2505),  342,                  0,       10,         100,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2505),  1046,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2505),  427,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2505),  386,                  0,       10,         200,       0)");
   }
   function JorvikMod2::AurochsCoweatRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3730,7 +3890,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::Aurochssleep() {
-    dbi.Select(JorvikMod2, "AurochsCowsleepRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Cow (sleep)', 'Object from Jorvik MOD',        NULL,                62,          0,        2506,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_cow.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Cow (sleep)', 'Object from Jorvik MOD',        NULL,                62,          0,        2506,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_cow.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2506),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2506),  342,                  0,       10,         100,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2506),  1046,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2506),  427,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2506),  386,                  0,       10,         200,       0)");
   }
   function JorvikMod2::AurochsCowsleepRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3747,7 +3912,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::Sowstand() {
-    dbi.Select(JorvikMod2, "SowstandRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Sow (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2508,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/sow.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Sow (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2508,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/sow.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2508),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2508),  342,                  0,       10,         50,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2508),  1048,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2508),  429,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2508),  386,                  0,       10,         100,       0)");
   }
   function JorvikMod2::SowstandRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3764,7 +3934,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::Soweat() {
-    dbi.Select(JorvikMod2, "SoweatRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Sow (eat)', 'Object from Jorvik MOD',        NULL,                62,          0,        2509,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/sow.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Sow (eat)', 'Object from Jorvik MOD',        NULL,                62,          0,        2509,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/sow.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2509),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2509),  342,                  0,       10,         50,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2509),  1048,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2509),  429,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2509),  386,                  0,       10,         100,       0)");
   }
   function JorvikMod2::SoweatRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3781,7 +3956,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::Sowsleep() {
-    dbi.Select(JorvikMod2, "SowsleepRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Sow (sleep)', 'Object from Jorvik MOD',        NULL,                62,          0,        2510,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/sow.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Sow (sleep)', 'Object from Jorvik MOD',        NULL,                62,          0,        2510,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/sow.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2510),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2510),  342,                  0,       10,         50,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2510),  1048,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2510),  429,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2510),  386,                  0,       10,         100,       0)");
   }
   function JorvikMod2::SowsleepRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3798,7 +3978,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::Horsestand() {
-    dbi.Select(JorvikMod2, "HorsestandRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Horse (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2511,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/horse.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Horse (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2511,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/horse.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2511),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2511),  342,                  0,       10,         100,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2511),  1039,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2511),  427,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2511),  386,                  0,       10,         200,       0)");
   }
   function JorvikMod2::HorsestandRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3815,7 +4000,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::Horseeat() {
-    dbi.Select(JorvikMod2, "HorseeatRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Horse (eat)', 'Object from Jorvik MOD',        NULL,                62,          0,        2512,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/horse.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Horse (eat)', 'Object from Jorvik MOD',        NULL,                62,          0,        2512,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/horse.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2512),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2512),  342,                  0,       10,         100,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2512),  1039,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2512),  427,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2512),  386,                  0,       10,         200,       0)");
   }
   function JorvikMod2::HorseeatRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3832,7 +4022,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::Horsesleep() {
-    dbi.Select(JorvikMod2, "HorsesleepRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Horse (sleep)', 'Object from Jorvik MOD',        NULL,                62,          0,        2513,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/horse.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Horse (sleep)', 'Object from Jorvik MOD',        NULL,                62,          0,        2513,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/horse.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2513),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2513),  342,                  0,       10,         100,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2513),  1039,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2513),  427,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2513),  386,                  0,       10,         200,       0)");
   }
   function JorvikMod2::HorsesleepRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3849,7 +4044,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::Slaveworking() {
-    dbi.Select(JorvikMod2, "SlaveworkingRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Slave (working)', 'Object from Jorvik MOD',        NULL,                62,          0,        2514,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/slave.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Slave (working)', 'Object from Jorvik MOD',        NULL,                62,          0,        2514,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/slave.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2514),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2514),  342,                  0,       10,         80,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2514),  1409,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2514),  1700,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2514),  386,                  0,       10,         100,       0)");
   }
   function JorvikMod2::SlaveworkingRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3866,7 +4066,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::WranentheHunterstand() {
-    dbi.Select(JorvikMod2, "WranentheHunterstandRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wranen the Hunter (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2515,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wranen_the_hunter.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wranen the Hunter (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2515,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wranen_the_hunter.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2515),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2515),  342,                  0,       10,         80,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2515),  1409,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2515),  1700,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2515),  386,                  0,       10,         100,       0)");
   }
   function JorvikMod2::WranentheHunterstandRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3883,7 +4088,8 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::BookPaper() {
-    dbi.Select(JorvikMod2, "BookPaperRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Book Paper', 'Object from Jorvik MOD',        293,               8,          90,        2516,               10,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/paper.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Book Paper', 'Object from Jorvik MOD',        293,               8,          90,        2516,               10,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/paper.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2516),  1130,                  0,       10,         10,       0)");
   }
   function JorvikMod2::BookPaperRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3895,7 +4101,9 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::HealthBook() {
-    dbi.Select(JorvikMod2, "HealthBookRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Health Book', 'Object from Jorvik MOD',        293,               8,          90,        2517,               10,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/health_book.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Health Book', 'Object from Jorvik MOD',        293,               8,          90,        2517,               10,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/health_book.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2517),  2516,                  0,       10,         100,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2517),  374,                  0,       10,         10,       0)");
   }
   function JorvikMod2::HealthBookRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3909,7 +4117,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallThatchRoofInnerCorner() {
-    dbi.Select(JorvikMod2, "SmallThatchRoofInnerCornerRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoof Inner Corner', 'Object from Jorvik MOD',        32,               18,          30,        2518,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_inner_corner.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'SmallThatchRoof Inner Corner', 'Object from Jorvik MOD',        32,               18,          30,        2518,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_thatch_roof_inner_corner.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2518),  233,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2518),  234,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2518),  362,                  0,       10,         10,       0)");
   }
   function JorvikMod2::SmallThatchRoofInnerCornerRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3924,7 +4135,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SiegeTower() {
-    dbi.Select(JorvikMod2, "SiegeTowerRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Siege Tower', 'Object from Jorvik MOD',        36,               10,          0,        2520,               30,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/siegetower.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Siege Tower', 'Object from Jorvik MOD',        36,               10,          0,        2520,               30,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/siegetower.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2520),  1135,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2520),  1134,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2520),  255,                  0,       10,         6,       0)");
   }
   function JorvikMod2::SiegeTowerRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3939,7 +4153,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::AurochsBullstand() {
-    dbi.Select(JorvikMod2, "AurochsBullstandRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Bull (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2521,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_bull.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Bull (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2521,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_bull.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2521),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2521),  342,                  0,       10,         100,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2521),  1047,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2521),  427,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2521),  386,                  0,       10,         200,       0)");
   }
   function JorvikMod2::AurochsBullstandRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3956,7 +4175,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::AurochsBulleat() {
-    dbi.Select(JorvikMod2, "AurochsBulleatRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Bull (eat)', 'Object from Jorvik MOD',        NULL,                62,          0,        2522,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_bull.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Bull (eat)', 'Object from Jorvik MOD',        NULL,                62,          0,        2522,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_bull.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2522),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2522),  342,                  0,       10,         100,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2522),  1047,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2522),  427,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2522),  386,                  0,       10,         200,       0)");
   }
   function JorvikMod2::AurochsBulleatRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3973,7 +4197,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::AurochsBullsleep() {
-    dbi.Select(JorvikMod2, "AurochsBullsleepRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Bull (sleep)', 'Object from Jorvik MOD',        NULL,                62,          0,        2523,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_bull.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Aurochs Bull (sleep)', 'Object from Jorvik MOD',        NULL,                62,          0,        2523,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/aurochs_bull.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2523),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2523),  342,                  0,       10,         100,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2523),  1047,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2523),  427,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2523),  386,                  0,       10,         200,       0)");
   }
   function JorvikMod2::AurochsBullsleepRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -3990,7 +4219,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallWoodenPier() {
-    dbi.Select(JorvikMod2, "SmallWoodenPierRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pier', 'Object from Jorvik MOD',        32,               18,          60,        2524,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pier', 'Object from Jorvik MOD',        32,               18,          60,        2524,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2524),  324,                  0,       10,         16,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2524),  326,                  0,       10,         32,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2524),  1356,                  0,       10,         10,       0)");
   }
   function JorvikMod2::SmallWoodenPierRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4004,7 +4236,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallWoodenPierT() {
-    dbi.Select(JorvikMod2, "SmallWoodenPierTRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pier T', 'Object from Jorvik MOD',        32,               18,          60,        2525,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier_T.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pier T', 'Object from Jorvik MOD',        32,               18,          60,        2525,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier_T.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2525),  324,                  0,       10,         30,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2525),  326,                  0,       10,         64,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2525),  1356,                  0,       10,         20,       0)");
   }
   function JorvikMod2::SmallWoodenPierTRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4018,7 +4253,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SmallWoodenPierL() {
-    dbi.Select(JorvikMod2, "SmallWoodenPierLRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pier L', 'Object from Jorvik MOD',        32,               18,          60,        2526,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier_L.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Small Wooden Pier L', 'Object from Jorvik MOD',        32,               18,          60,        2526,               10,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/small_wooden_pier_L.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2526),  324,                  0,       10,         30,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2526),  326,                  0,       10,         64,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2526),  1356,                  0,       10,         20,       0)");
   }
   function JorvikMod2::SmallWoodenPierLRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4031,8 +4269,31 @@ package JorvikMod2
     dbi.remove(%resultSet);
     %resultSet.delete();
   }	
+  function JorvikMod2::WoodCart() {
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wood Cart', 'Object from Jorvik MOD',        36,               8,          90,        3017,               30,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/Recipes/wood_cart.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 3017),  235,                  0,       20,         30,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 3017),  255,                  0,       10,         4,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 3017),  1131,                  0,       10,         20,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 3017),  36,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 3017),  262,                  0,       10,         10,       0)");
+  }
+  function JorvikMod2::WoodCartRequirements(%this, %resultSet) {
+    if(%resultSet.ok() && %resultSet.nextRecord()) {
+      %lastInsert = %resultSet.getFieldValue("ID");
+      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  235,                  0,       20,         30,       0)");
+      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  255,                  0,       10,         4,       0)");
+      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  1131,                  0,       10,         20,       0)");
+      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  36,                  0,       10,         40,       0)");
+      dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, " @ %lastInsert @ ",  262,                  0,       10,         10,       0)");
+
+	  
+    }
+    dbi.remove(%resultSet);
+    %resultSet.delete();
+  }
   function JorvikMod2::WattleWicket() {
-    dbi.Select(JorvikMod2, "WattleWicketRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wattle Wicket', 'Object from Jorvik MOD',        32,               18,          0,        2527,               30,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wattle_wicket.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wattle Wicket', 'Object from Jorvik MOD',        32,               18,          0,        2527,               30,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wattle_wicket.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2527),  237,                  0,       45,         12,       0)");
   }
   function JorvikMod2::WattleWicketRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4045,7 +4306,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::IdolCross() {
-    dbi.Select(JorvikMod2, "IdolCrossRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Idol Cross', 'Object from Jorvik MOD',        34,               54,          0,        2528,               25,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/idol_cross.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Idol Cross', 'Object from Jorvik MOD',        34,               54,          0,        2528,               25,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/idol_cross.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2528),  233,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2528),  1356,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2528),  247,                  0,       10,         1,       0)");
   }
   function JorvikMod2::IdolCrossRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4060,7 +4324,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::WoodenChurch() {
-    dbi.Select(JorvikMod2, "WoodenChurchRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wooden Church', 'Object from Jorvik MOD',        32,               20,          60,        2529,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wooden_church.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wooden Church', 'Object from Jorvik MOD',        32,               20,          60,        2529,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wooden_church.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2529),  233,                  0,       30,         150,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2529),  268,                  0,       10,         250,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2529),  286,                  0,       10,         1,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2529),  288,                  0,       5,         7,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2529),  326,                  0,       5,         250,       0)");
   }
   function JorvikMod2::WoodenChurchRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4077,7 +4346,12 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::SanctumoftheSleeper() {
-    dbi.Select(JorvikMod2, "SanctumoftheSleeperRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Sanctum of the Sleeper', 'Object from Jorvik MOD',        32,               20,          60,        2485,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/church.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Sanctum of the Sleeper', 'Object from Jorvik MOD',        32,               20,          60,        2485,               35,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/church.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2485),  271,                  0,       30,         6000,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2485),  1490,                  0,       30,         10,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2485),  528,                  0,       30,         800,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2485),  268,                  0,       30,         500,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2485),  409,                  0,       30,         10,       0)");
   }
   function JorvikMod2::SanctumoftheSleeperRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4094,7 +4368,12 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::NoviceDecoratorsKit() {
-    dbi.Select(JorvikMod2, "NoviceDecoratorsKitRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Novice Decorator''s Kit', 'Object from Jorvik MOD',        293,               8,          90,        2531,               10,                       1,        1,          0,           'art/2D/Items/decoration_kit_small.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Novice Decorator''s Kit', 'Object from Jorvik MOD',        293,               8,          90,        2531,               10,                       1,        1,          0,           'art/2D/Items/decoration_kit_small.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2531),  1130,                  0,       30,         20,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2531),  349,                  0,       30,         1,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2531),  242,                  0,       30,         15,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2531),  409,                  0,       30,         2,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2531),  1356,                  0,       30,         5,       1)");
   }
   function JorvikMod2::NoviceDecoratorsKitRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4110,7 +4389,12 @@ package JorvikMod2
     dbi.remove(%resultSet);
     %resultSet.delete();
   }  function JorvikMod2::ApprenticeDecoratorsKit() {
-    dbi.Select(JorvikMod2, "ApprenticeDecoratorsKitRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Apprentice Decorator''s Kit', 'Object from Jorvik MOD',        293,               8,          90,        2532,               10,                       1,        1,          0,           'art/2D/Items/decoration_kit_medium.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Apprentice Decorator''s Kit', 'Object from Jorvik MOD',        293,               8,          90,        2532,               10,                       1,        1,          0,           'art/2D/Items/decoration_kit_medium.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2532),  1130,                  0,       30,         50,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2532),  269,                  0,       30,         30,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2532),  411,                  0,       30,         2,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2532),  343,                  0,       30,         20,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2532),  1477,                  0,       30,         5,       1)");
   }
   function JorvikMod2::ApprenticeDecoratorsKitRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4126,7 +4410,12 @@ package JorvikMod2
     dbi.remove(%resultSet);
     %resultSet.delete();
   }  function JorvikMod2::MasterDecoratorsKit() {
-    dbi.Select(JorvikMod2, "MasterDecoratorsKitRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Master Decorator''s Kit', 'Object from Jorvik MOD',        293,               8,          90,        2533,               10,                       1,        1,          0,           'art/2D/Items/decoration_kit_large.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Master Decorator''s Kit', 'Object from Jorvik MOD',        293,               8,          90,        2533,               10,                       1,        1,          0,           'art/2D/Items/decoration_kit_large.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2533),  1130,                  0,       30,         100,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2533),  271,                  0,       30,         50,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2533),  412,                  0,       30,         2,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2533),  345,                  0,       30,         20,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2533),  261,                  0,       30,         5,       1)");
   }
   function JorvikMod2::MasterDecoratorsKitRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4143,7 +4432,12 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::Wolfstand() {
-    dbi.Select(JorvikMod2, "WolfstandRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wolf (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2534,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wolf.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Wolf (stand)', 'Object from Jorvik MOD',        NULL,                62,          0,        2534,               90,                       1,        0,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/recipes/wolf.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2534),  675,                  0,       10,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2534),  342,                  0,       10,         50,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2534),  1404,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2534),  428,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2534),  386,                  0,       10,         100,       0)");
   }
   function JorvikMod2::WolfstandRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4160,7 +4454,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::GoldSheet() {
-    dbi.Select(JorvikMod2, "GoldSheetRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Gold Sheet', 'Object from Jorvik MOD',        453,               4,          0,        2535,               20,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/gold_sheet.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Gold Sheet', 'Object from Jorvik MOD',        453,               4,          0,        2535,               20,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/gold_sheet.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2535),  406,                  0,       60,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2535),  1647,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2535),  453,                  0,       10,         15,       0)");
   }
   function JorvikMod2::GoldSheetRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4175,7 +4472,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::MetalScissors() {
-    dbi.Select(JorvikMod2, "MetalScissorsRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Metal Scissors', 'Object from Jorvik MOD',        453,               4,          0,        2536,               20,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/scissors.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Metal Scissors', 'Object from Jorvik MOD',        453,               4,          0,        2536,               20,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/scissors.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2536),  364,                  0,       50,         1,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2536),  1647,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2536),  453,                  0,       10,         15,       0)");
   }
   function JorvikMod2::MetalScissorsRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4190,7 +4490,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::MetalStamp() {
-    dbi.Select(JorvikMod2, "MetalStampRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Metal Stamp', 'Object from Jorvik MOD',        453,               4,          0,        2537,               20,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/metal_stamp.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Metal Stamp', 'Object from Jorvik MOD',        453,               4,          0,        2537,               20,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/metal_stamp.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2537),  364,                  0,       50,         1,       1)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2537),  1647,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2537),  453,                  0,       10,         15,       0)");
   }
   function JorvikMod2::MetalStampRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4206,7 +4509,10 @@ package JorvikMod2
   }	
 
   function JorvikMod2::GoldBlanks() {
-    dbi.Select(JorvikMod2, "GoldBlanksRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Gold Blanks', 'Object from Jorvik MOD',        453,               4,          90,        2538,               90,                       5,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/gold_blanks.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Gold Blanks', 'Object from Jorvik MOD',        453,               4,          90,        2538,               90,                       5,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/gold_blanks.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2538),  2535,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2538),  2536,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2538),  453,                  0,       10,         15,       0)");
   }
   function JorvikMod2::GoldBlanksRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4221,7 +4527,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SilverSheet() {
-    dbi.Select(JorvikMod2, "Silver SheetRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Silver Sheet', 'Object from Jorvik MOD',        453,               4,          0,        2539,               20,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/silver_sheet.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Silver Sheet', 'Object from Jorvik MOD',        453,               4,          0,        2539,               20,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/silver_sheet.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2539),  405,                  0,       60,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2539),  1647,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2539),  453,                  0,       10,         15,       0)");
   }
   function JorvikMod2::SilverSheetRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4236,7 +4545,10 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::CopperSheet() {
-    dbi.Select(JorvikMod2, "CopperSheetRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Copper Sheet', 'Object from Jorvik MOD',        453,               4,          0,        2540,               20,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/copper_sheet.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Copper Sheet', 'Object from Jorvik MOD',        453,               4,          0,        2540,               20,                       1,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/copper_sheet.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2540),  403,                  0,       60,         2,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2540),  1647,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2540),  453,                  0,       10,         15,       0)");
   }
   function JorvikMod2::CopperSheetRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4253,7 +4565,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SilverBlanks() {
-    dbi.Select(JorvikMod2, "SilverBlanksRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Silver Blanks', 'Object from Jorvik MOD',        453,               4,          90,        2541,               90,                       5,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/silver_blanks.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Silver Blanks', 'Object from Jorvik MOD',        453,               4,          90,        2541,               90,                       5,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/silver_blanks.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2541),  2539,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2541),  2536,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2541),  453,                  0,       10,         15,       0)");
   }
   function JorvikMod2::SilverBlanksRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4269,7 +4584,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::CopperBlanks() {
-    dbi.Select(JorvikMod2, "CopperBlanksRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Copper Blanks', 'Object from Jorvik MOD',        453,               4,          90,        2542,               90,                       5,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/copper_blanks.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Copper Blanks', 'Object from Jorvik MOD',        453,               4,          90,        2542,               90,                       5,        1,          0,           'yolauncher/modpack/mods/Jorvik2/art/2D/items/copper_blanks.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2542),  2540,                  0,       10,         1,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2542),  2536,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 2542),  453,                  0,       10,         15,       0)");
   }
   function JorvikMod2::CopperBlanksRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4285,7 +4603,10 @@ package JorvikMod2
     %resultSet.delete();
   }
   function JorvikMod2::GoldCoins() {
-    dbi.Select(JorvikMod2, "GoldCoinsRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Gold Coins', 'Object from Jorvik MOD',        453,               4,          100,        1061,               100,                       5,        1,          0,           'art/2D/Items/gold_coins.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Gold Coins', 'Object from Jorvik MOD',        453,               4,          100,        1061,               100,                       5,        1,          0,           'art/2D/Items/gold_coins.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 1061),  2538,                  0,       50,         5,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 1061),  2537,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 1061),  453,                  0,       10,         15,       0)");
   }
   function JorvikMod2::GoldCoinsRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4301,7 +4622,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::SilverCoins() {
-    dbi.Select(JorvikMod2, "SilverCoinsRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Silver Coins', 'Object from Jorvik MOD',        453,               4,          100,        1060,               100,                       5,        1,          0,           'art/2D/Items/silver_coins.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Silver Coins', 'Object from Jorvik MOD',        453,               4,          100,        1060,               100,                       5,        1,          0,           'art/2D/Items/silver_coins.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 1060),  2541,                  0,       50,         5,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 1060),  2537,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 1060),  453,                  0,       10,         15,       0)");
   }
   function JorvikMod2::SilverCoinsRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4316,7 +4640,10 @@ package JorvikMod2
     %resultSet.delete();
   }	
   function JorvikMod2::CopperCoins() {
-    dbi.Select(JorvikMod2, "CopperCoinsRequirements","INSERT IGNORE INTO `recipe` VALUES (NULL, 'Copper Coins', 'Object from Jorvik MOD',        453,               4,          100,        1059,               100,                       5,        1,          0,           'art/2D/Items/copper_coins.png') RETURNING ID");
+    dbi.Update("INSERT IGNORE INTO `recipe` VALUES (NULL, 'Copper Coins', 'Object from Jorvik MOD',        453,               4,          100,        1059,               100,                       5,        1,          0,           'art/2D/Items/copper_coins.png')");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 1059),  2542,                  0,       50,         5,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 1059),  2537,                  0,       10,         40,       0)");
+    dbi.Update("INSERT IGNORE INTO `recipe_requirement` VALUES (NULL, (SELECT MAX(`ID`) FROM `recipe` WHERE `ResultObjectTypeID` = 1059),  453,                  0,       10,         15,       0)");
   }
   function JorvikMod2::CopperCoinsRequirements(%this, %resultSet) {
     if(%resultSet.ok() && %resultSet.nextRecord()) {
@@ -4334,7 +4661,10 @@ package JorvikMod2
   {
       LiFx::debugEcho(JorvikMod2.modRoot);
       %file = new FileObject();
-      %file.openForRead(JorvikMod2.modRoot @ "server_rules.txt");
+      // An operator's own rules live in server_rules.txt at the server root: no mod writes that file, so a
+      // reinstall or update of this pack keeps them. The file in this mod's folder is only the default.
+      %path = isFile("server_rules.txt") ? "server_rules.txt" : JorvikMod2.modRoot @ "server_rules.txt";
+      %file.openForRead(%path);
 
       %content = "";
       while (!%file.isEOF())

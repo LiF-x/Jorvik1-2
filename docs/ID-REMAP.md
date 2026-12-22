@@ -266,6 +266,37 @@ ability; that needs a choice of ability and a test on a server.
 `tools/check_data_ids.py` checks for duplicate ids; it cannot see the engine's set. Treat any ability
 id that vanilla's `skill_types.xml` does not already contain as invalid.
 
+## 2.5.2: recipes get their materials, Wood Cart back, tools, messages, heraldry, rules
+
+**Recipes without materials (2.5.1 and earlier).** Each recipe was registered with an asynchronous insert,
+and its materials in a callback. On a test boot, 162 material inserts landed after the game had already loaded
+its recipes (`CmRecipesManager::_loadRecipesSql`), so about 40 recipes had no materials in game: statues,
+piers, the Sanctum, decorator kits, sheets and tools. 2.5.2 registers all 100 recipes one after another, each
+with its materials, so nothing lands after the load. **On an existing server, Jorvik recipe ids may reorder
+once on the first boot.** A construction site or blueprint on a Jorvik recipe is the thing to check before
+updating.
+
+**Silver Sheet:** its callback was named `"Silver SheetRequirements"`, with a space, so it never ran.
+
+**Wood Cart:** back as object type **3017**, with its harnessed-cart datablock **707**. Its old id 3016 belongs
+to LogCart, and 702 is Knool-Pack's. Both new ids are unused across vanilla and the LiF-x mods. It is movable,
+so `carryImages.cs` now declares 41 images.
+
+**Tools:** equip entries for the Health Book (2517), Metal Scissors (2536) and Metal Stamp (2537), so they can
+be used.
+
+**Messages 5201–5207** are shipped to clients (`transforms/cm_messages.xdt.xml`). Without them, the Server Rules
+button and the heraldry symbol names were blank. An operator's own text on those ids is replaced.
+
+**Heraldry** images are copied from the folder the pack actually ships.
+
+**Server rules:** the rules command reads `server_rules.txt` at the server root first, then the shipped file.
+Operators keep their rules there, and reinstalling the mod no longer resets them.
+
+**Checked:** the transforms reproduce `data/cm_objects.xml` exactly (577 objects) and `data/skill_types.xml`
+in all 322 abilities (except the existing requirement-order difference in ability 97);
+`tools/check_data_ids.py` passes; `carryImages.cs` is current.
+
 ## Existing servers
 
 What is known:
@@ -289,3 +320,42 @@ What an operator should do before upgrading a world that ran an earlier version:
 4. A world that ran the **standalone** JorvikMod or JorvikModv2 rather than this pack is a different case:
    those packs are incompatible with each other and with this one. Do not switch such a world to this pack
    without checking which ids its placed objects use.
+
+## 2.5.2: gaps that made the pack worse than the standalone mods
+
+- **Wood Cart back, as 3017.** 2.4.0 removed JorvikModv2's Wood Cart (3016) because 3016 is LogCart's.
+  It is back under **3017**, next to its old id; no LiF-x mod registers or declares 3017 (checked across
+  every repository's scripts and manifests; reserve it on the lifxmod id list). Same registration, recipe (Carpentry 90),
+  materials, models and icons as JorvikModv2's 3016, plus its ability-list tokens (Harness, Unharness,
+  Look in Inventory, Put in / Pull from Cart, Get On, Lift, Rename). The harnessed shape is
+  `AttachedShapeData(HarnessedWoodHorseCart)` with **id 707** (702 is Knool-Pack's now) and
+  `objectTypeId = 3017`; without it a client draws only the horse and cannot target the cart.
+  `carryImages.cs` regenerated (41 images).
+- **Tools can be equipped.** `cm_equipTypes` entries for the Health Book (2517), Metal Scissors (2536)
+  and Metal Stamp (2537), as JorvikModv2 ships them. Without them the "Metal Tools and Coins" ability,
+  which wants 2536/2537 in hand, could not be used.
+- **Silver Sheet has materials.** Its recipe callback was registered as `"Silver SheetRequirements"`
+  (with a space); the function is `SilverSheetRequirements`, so the materials were never inserted
+  (server log: `Can't call the function: Silver SheetRequirements`).
+- **Client strings 5201-5207.** The heraldry symbol names (65-70) and the "Server Rules" button label
+  live in `cm_messages.xml`, which the pack never shipped; clients showed blank labels. Now a
+  `cm_messages` data patch (Remove-then-Insert, so exactly one copy).
+- **Heraldry symbols reach the game.** The pack ships them at `yolauncher/modpack/Heraldry`, but
+  `cmod.cs` copied from `yolauncher/modpack/mods/Jorvik2/art/Textures/Heraldry`, so symbols 65-70 were
+  blank tiles. It now copies from where they are (old path as fallback).
+- **Operators' server rules survive updates.** The rules window reads `server_rules.txt` at the server
+  root if it exists, else this pack's default. The pack's own file is part of its overlay and was reset
+  on every reinstall.
+- **Statues.** Their recipes are General actions (62) recipes at level 0 with parent 1637 and
+  `IsPremium = 1`, exactly like vanilla's premium decorations (altars, belfries, trophies), which vanilla
+  builds with "Premium Decorations" (ability 338, row 62, no object list). They should therefore be
+  buildable through 338 without any new ability; this still needs confirming in a client.
+- **Recipes get their materials before the game loads recipes.** Every recipe used to be inserted with
+  `dbi.Select(... "INSERT ... RETURNING ID")` and its materials added from the select callback. On a
+  test server 40 of the pack's recipes (statues, piers, Wood Cart, Sanctum, kits, sheets, tools) had their
+  materials inserted **after** `CmRecipesManager::_loadRecipesSql()` had loaded the recipes, so in game
+  they had none. All 100 recipes are now queued as plain updates: the recipe row, then its materials,
+  which find it by result type (`(SELECT MAX(ID) FROM recipe WHERE ResultObjectTypeID = …)`). The DB queue
+  is first-in first-out, so the materials are in place when the game loads recipes (measured: 0 recipe
+  inserts after the load, 0 mod recipes without materials). The old `…Requirements` callbacks are no
+  longer called and can be deleted in a follow-up.
