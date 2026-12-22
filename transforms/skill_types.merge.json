@@ -145,7 +145,7 @@
         "composite": null
       }
     ],
-    "tokensToAdd": "2404 2409 2410 2543 2554 2565 2567 2544 2546 2520"
+    "tokensToAdd": "2404 2409 2410 2543 2554 2565 2567 2544 2546 2520 2527 2529 2485"
   },
   {
     "path": [
@@ -199,7 +199,7 @@
         "composite": null
       }
     ],
-    "tokensToAdd": "2409 2410 84 85 2543"
+    "tokensToAdd": "2409 2410 2529 84 85 2543"
   },
   {
     "path": [
@@ -510,6 +510,60 @@
       }
     ],
     "tokensToAdd": "2536 2537"
+  },
+  {
+    "path": [
+      {
+        "name": "row",
+        "keyType": "child",
+        "keyName": "ID",
+        "keyValue": "62",
+        "composite": null
+      },
+      {
+        "name": "abilities",
+        "keyType": null,
+        "keyName": null,
+        "keyValue": null,
+        "composite": null
+      },
+      {
+        "name": "ability",
+        "keyType": "attr",
+        "keyName": "id",
+        "keyValue": "354",
+        "composite": null
+      },
+      {
+        "name": "entities",
+        "keyType": null,
+        "keyName": null,
+        "keyValue": null,
+        "composite": null
+      },
+      {
+        "name": "entity",
+        "keyType": null,
+        "keyName": null,
+        "keyValue": null,
+        "composite": null
+      },
+      {
+        "name": "ent_reqs",
+        "keyType": null,
+        "keyName": null,
+        "keyValue": null,
+        "composite": null
+      },
+      {
+        "name": "ent_req",
+        "keyType": "attr",
+        "keyName": "type",
+        "keyValue": "object_type_id",
+        "composite": null
+      }
+    ],
+    "tokensToAdd": "2529 2485"
   },
   {
     "path": [
