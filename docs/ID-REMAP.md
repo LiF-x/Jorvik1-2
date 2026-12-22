@@ -243,6 +243,29 @@ had.
 server's earlier data refers to the same objects. Whether pieces placed before their removal survived
 it depends on the server; see "Existing servers" below for how to check.
 
+## 2.5.1: the statues' ability removed again (servers would not start)
+
+**2.5.0 stopped servers from starting.** The server log ended with:
+
+```
+AbilityManager::_parseXmlAbilityNode() - using of unregistered ability (id=359)
+Fatal: Can't load skills/abilities. Terminating.
+```
+
+Ability ids are not free numbers. The game engine has a fixed set of ability ids, and
+`skill_types.xml` can only configure abilities from that set; an id the engine doesn't know stops the
+server. So a mod cannot add a new ability, and 2.5.0's "NPC's" ability under id 359 was invalid. (The
+original used vanilla's 23, which the engine knows, but that duplicates "a Camp" and stops the
+client.)
+
+2.5.1 removes that ability again. Everything else from 2.5.0 stays, including the 15 statues, which
+are registered and defined but, as in 2.2.1 to 2.4.1, cannot be built in game yet. Making them
+buildable means adding their ids to an existing vanilla ability's object list rather than adding an
+ability; that needs a choice of ability and a test on a server.
+
+`tools/check_data_ids.py` checks for duplicate ids; it cannot see the engine's set. Treat any ability
+id that vanilla's `skill_types.xml` does not already contain as invalid.
+
 ## Existing servers
 
 What is known:
