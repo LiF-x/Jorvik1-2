@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "Jorvik1-2",
   "name": "JorvikMod 1-2",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "description": "JorvikMod 1 + 2.1 merged modpack (LiFx Framework + yolauncher compatible): ships both server scripts and the merged data in one package. Creator: Odin one Eye; modified by Ibun & Mjoed. Requires the LiFx ServerAutoloader framework v4.3.0. Not compatible with the standalone JorvikMod or JorvikModv2.",
   "authors": [
     "Odin one Eye",
@@ -129,7 +129,8 @@
       2566,
       2567,
       2568,
-      2569
+      2569,
+      3017
     ],
     "modified": [
       1232,
@@ -171,9 +172,17 @@
         "transform": "transforms/cm_objects.xdt.xml"
       },
       {
+        "target": "data/cm_equipTypes.xml",
+        "transform": "transforms/cm_equipTypes.xdt.xml"
+      },
+      {
         "target": "data/skill_types.xml",
         "transform": "transforms/skill_types.xdt.xml",
         "mergeOps": "transforms/skill_types.merge.json"
+      },
+      {
+        "target": "data/cm_messages.xml",
+        "transform": "transforms/cm_messages.xdt.xml"
       }
     ]
   }

@@ -286,3 +286,10 @@ datablock ShapeBaseImageData(Mounted_typeID_2569_datablock)
    shapeFile = "yolauncher/modpack/mods/Jorvik2/art/models/3d/construction/modular/s_wood_floor/s_wood_floor.dts";
    mountPoint = 2;
 };
+
+datablock ShapeBaseImageData(Mounted_typeID_3017_datablock)
+{
+   Object_typeID = 3017;
+   shapeFile = "yolauncher/modpack/mods/Jorvik2/art/models/3d/mobiles/transportation/woodcart/woodcart_passive.dts";
+   mountPoint = 2;
+};

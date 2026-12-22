@@ -104,10 +104,11 @@ package JorvikMod2
         LiFx::loadRecursivelyInFolder("yolauncher/modpack/mods/Jorvik2/art/gui/forms", "LiFxloadingGui.gui");
 
         // Load mod heraldry for GUI
-        JorvikMod2.loadHeraldryRecursively("yolauncher/modpack/mods/Jorvik2/art/Textures/Heraldry");
+        // The pack ships its heraldry at yolauncher/modpack/Heraldry (manifest overlay); older builds had it here.
+        %source = isDirectory("yolauncher/modpack/Heraldry") ? "yolauncher/modpack/Heraldry" : "yolauncher/modpack/mods/Jorvik2/art/Textures/Heraldry";
+        JorvikMod2.loadHeraldryRecursively(%source);
 
         // 🔥 COPY MOD HERALDRY INTO REAL GAME DIRECTORY (preserves folder structure)
-        %source = "yolauncher/modpack/mods/Jorvik2/art/Textures/Heraldry";
         %targetBase = "art/Textures"; // game textures folder
         JorvikMod2.copyHeraldryFolder(%source, %targetBase);
     }
